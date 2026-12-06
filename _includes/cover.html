@@ -1,18 +1,53 @@
 {%- comment -%}
   카드·히어로 커버. include.post, include.size(card|hero).
-  글에 cover(이미지 주소)가 있으면 그 사진, 없으면 주제색 커버를 만든다(결정: 사진 풀은 주제별로 따로 채운다).
-  주제가 둘 이상인 통합 데일리는 네 주제색이 섞인 커버.
+  1) 글 front matter에 cover(이미지 주소)가 있으면 그 사진
+  2) 없으면 _data/covers.yml에서 글 주제 묶음을 골라 날짜(1년 중 몇째 날)로 돌려 쓴다
+     하위 주제(ai·cloud·defense)가 있으면 그 묶음, tech만 있으면 세 묶음 합침, 주제가 둘 이상(통합 데일리)이면 전체
+  3) 묶음이 비면 주제색 커버
 {%- endcomment -%}
 {%- assign cp = include.post -%}
+{%- assign size = include.size | default: 'card' -%}
 {%- assign main = cp.topics.first | default: 'coffee' -%}
+{%- assign sub = '' -%}
+{%- for id in cp.topics -%}{%- if id == 'ai' or id == 'cloud' or id == 'defense' -%}{%- assign sub = id -%}{%- endif -%}{%- endfor -%}
 {%- for t in site.topics -%}{%- for c in t.children -%}{%- if c.id == main -%}{%- assign main = t.id -%}{%- endif -%}{%- endfor -%}{%- endfor -%}
 {%- assign tcount = 0 -%}
 {%- for id in cp.topics -%}{%- for t in site.topics -%}{%- if t.id == id -%}{%- assign tcount = tcount | plus: 1 -%}{%- endif -%}{%- endfor -%}{%- endfor -%}
-{%- assign variant = cp.date | date: '%j' | plus: 0 | modulo: 4 -%}
+{%- assign day = cp.date | date: '%j' | plus: 0 -%}
+{%- assign variant = day | modulo: 4 -%}
 {%- assign tname = site.topics | where: 'id', main | first -%}
-<div class="pcover pcover-{{ include.size | default: 'card' }} t-{{ main }} v-{{ variant }}{% if tcount > 1 %} is-mix{% endif %}"{% if cp.cover %} style="background-image:url('{{ cp.cover }}')"{% endif %}>
-  {%- unless cp.cover %}
+
+{%- if cp.cover -%}
+  {%- assign src = cp.cover -%}{%- assign alt = cp.cover_alt | default: '' -%}{%- assign by = cp.cover_credit -%}{%- assign by_url = cp.cover_credit_url -%}
+{%- else -%}
+  {%- if tcount > 1 -%}
+    {%- assign pool = site.data.covers -%}
+  {%- elsif sub != '' -%}
+    {%- assign pool = site.data.covers | where: 'topic', sub -%}
+  {%- elsif main == 'tech' -%}
+    {%- assign p1 = site.data.covers | where: 'topic', 'ai' -%}{%- assign p2 = site.data.covers | where: 'topic', 'cloud' -%}{%- assign p3 = site.data.covers | where: 'topic', 'defense' -%}
+    {%- assign pool = p1 | concat: p2 | concat: p3 -%}
+  {%- else -%}
+    {%- assign pool = site.data.covers | where: 'topic', main -%}
+  {%- endif -%}
+  {%- if pool.size > 0 -%}
+    {%- assign ci = day | modulo: pool.size -%}{%- assign cv = pool[ci] -%}
+    {%- if size == 'hero' -%}{%- assign w = 2000 -%}{%- else -%}{%- assign w = 800 -%}{%- endif -%}
+    {%- capture src %}{{ cv.src }}?w={{ w }}&q=70&auto=format&fit=crop{% endcapture -%}
+    {%- assign alt = cv.alt -%}{%- assign by = cv.author -%}{%- assign by_url = cv.photo_url -%}{%- assign pos = cv.position -%}
+  {%- else -%}
+    {%- assign src = nil -%}
+  {%- endif -%}
+{%- endif -%}
+
+<div class="pcover pcover-{{ size }} t-{{ main }} v-{{ variant }}{% if tcount > 1 %} is-mix{% endif %}{% if src %} has-photo{% endif %}">
+  {%- if src %}
+  <img src="{{ src }}" alt="{{ alt }}"{% if size == 'card' %} loading="lazy"{% endif %} style="object-position:{{ pos | default: 'center' }}">
+  {%- else %}
   <span class="pcover-word">{% if tcount > 1 %}Daily Mix{% else %}{{ tname.name }}{% endif %}</span>
   <span class="pcover-date">{{ cp.date | date: "%m.%d" }}</span>
-  {%- endunless %}
+  {%- endif %}
 </div>
+{%- if size == 'hero' and src and by %}
+<p class="pcover-credit">사진 <a href="{{ by_url }}" target="_blank" rel="noopener">{{ by }}</a> / Unsplash</p>
+{%- endif %}

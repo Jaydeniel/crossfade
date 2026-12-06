@@ -1,7 +1,9 @@
-# 글 커버 사진 (브런치식 커버, 결정 0022 갱신). Unsplash License: 상업·비상업 무료, 허락 불필요. 출처는 커버에 표시한다.
-# 글 front matter에 cover(이미지 주소)·cover_credit·cover_credit_url 이 있으면 그것을 쓰고, 없으면 날짜(1년 중 몇째 날)로 아래에서 돌려 쓴다.
-# 사진을 더할 때: 매장·제품·커피처럼 주제에 속하는 실물 사진만, 브랜드 로고가 크게 보이는 사진은 뺀다.
+# 카드·기사 커버 사진 (결정 0022 갱신, Crossfade 카드 디자인). Unsplash License(무료 라이선스 사진만): 상업·비상업 무료, 허락 불필요. 출처는 기사 커버 아래에 표시한다.
+# 글 front matter에 cover가 있으면 그것을 쓰고, 없으면 글의 주제(topic) 묶음에서 날짜(1년 중 몇째 날)로 돌려 쓴다.
+# 주제: economy · ai · cloud · defense(셋은 기술 하위) · coffee · dj. 기술(tech)만 붙은 글은 ai·cloud·defense를 합친 묶음, 여러 주제가 실린 통합 데일리는 전체 묶음에서 고른다.
+# 사진을 더할 때: unsplash.com 검색에서 license=free(무료)로 거른 가로 사진만, 브랜드 로고가 크게 보이는 사진은 뺀다. 수집일 2026-12-06.
 - id: espresso-bar
+  topic: coffee
   src: https://images.unsplash.com/photo-1511287830614-09802dd6cd79
   alt: 에스프레소 머신과 스팀 피처가 놓인 카페 바
   author: Nathan Dumlao
@@ -9,6 +11,7 @@
   photo_url: https://unsplash.com/photos/two-stainless-steel-espresso-makers-vJiSzt85zZw
   position: center 45%
 - id: cafe-barista
+  topic: coffee
   src: https://images.unsplash.com/photo-1766767164066-d2f4571e75d1
   alt: 원두 봉투가 진열된 카페에서 그라인더를 다루는 바리스타
   author: Mehrpouya H
@@ -16,9 +19,378 @@
   photo_url: https://unsplash.com/photos/barista-making-coffee-behind-counter-in-cafe-GLzzp7yMoSo
   position: center 40%
 - id: espresso-pour
+  topic: coffee
   src: https://images.unsplash.com/photo-1777558578066-44266564ee65
   alt: 작은 유리잔에 내려지는 에스프레소
   author: Wenceslao Moya grondona de luca
   author_url: https://unsplash.com/@wencesmoya
   photo_url: https://unsplash.com/photos/espresso-being-poured-into-a-small-glass-GzwqrTKPzQA
   position: center 55%
+- id: fiXLQXAhCfk
+  topic: economy
+  src: https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3
+  alt: 어두운 화면의 주식 캔들 차트
+  author: "@nampoh"
+  author_url: https://unsplash.com/@nampoh
+  photo_url: https://unsplash.com/photos/stock-market-candlestick-chart-on-dark-screen-fiXLQXAhCfk
+  position: center
+- id: lnuOh9vs8v0
+  topic: economy
+  src: https://images.unsplash.com/photo-1768242079046-c9c633187db1
+  alt: 태블릿의 주가 그래프를 만지는 손가락
+  author: "@jakubzerdzicki"
+  author_url: https://unsplash.com/@jakubzerdzicki
+  photo_url: https://unsplash.com/photos/fingers-interacting-with-a-stock-market-graph-on-a-tablet-lnuOh9vs8v0
+  position: center
+- id: K5mPtONmpHM
+  topic: economy
+  src: https://images.unsplash.com/photo-1645226880663-81561dcab0ae
+  alt: 주가 차트 앞에서 들고 있는 휴대폰
+  author: "@smigielski"
+  author_url: https://unsplash.com/@smigielski
+  photo_url: https://unsplash.com/photos/a-person-holding-a-cell-phone-in-front-of-a-stock-chart-K5mPtONmpHM
+  position: center
+- id: zcAgxLryKe4
+  topic: economy
+  src: https://images.unsplash.com/photo-1642543348745-03b1219733d9
+  alt: BUY와 SELL이 적힌 카드 두 장
+  author: "@kellysikkema"
+  author_url: https://unsplash.com/@kellysikkema
+  photo_url: https://unsplash.com/photos/a-hand-holding-two-black-cards-with-the-words-buy-and-sell-written-on-them-zcAgxLryKe4
+  position: center
+- id: VLpWpv3oDB4
+  topic: economy
+  src: https://images.unsplash.com/photo-1689732888407-310424e3a372
+  alt: 어두운 화면의 캔들 차트
+  author: "@ahervias77"
+  author_url: https://unsplash.com/@ahervias77
+  photo_url: https://unsplash.com/photos/candlestick-stock-chart-on-dark-screen-VLpWpv3oDB4
+  position: center
+- id: ip7GFn5JqX8
+  topic: economy
+  src: https://images.unsplash.com/photo-1707761918029-1295034aa31e
+  alt: 금융 차트 앞 책상 위 계산기
+  author: "@jakubzerdzicki"
+  author_url: https://unsplash.com/@jakubzerdzicki
+  photo_url: https://unsplash.com/photos/smartphone-calculator-on-desk-with-financial-charts-behind-ip7GFn5JqX8
+  position: center
+- id: gaPkhIgqs
+  topic: economy
+  src: https://images.unsplash.com/photo-1511883040705-6011fad9edfc
+  alt: 하늘에서 본 뉴욕 원 월드 트레이드 센터
+  author: "@jeffreyblum"
+  author_url: https://unsplash.com/@jeffreyblum
+  photo_url: https://unsplash.com/photos/one-world-trade-center-in-new-york-7-gaPkhIgqs
+  position: center
+- id: VviFtDJakYk
+  topic: economy
+  src: https://images.unsplash.com/photo-1449157291145-7efd050a4d0e
+  alt: 아래에서 올려다본 고층 빌딩
+  author: "@matthewhenry"
+  author_url: https://unsplash.com/@matthewhenry
+  photo_url: https://unsplash.com/photos/low-angle-photography-of-building-VviFtDJakYk
+  position: center
+- id: W3gen18Q
+  topic: economy
+  src: https://images.unsplash.com/photo-1499566727020-881da110a0b0
+  alt: 바다 옆 도심 빌딩 항공 사진
+  author: "@jacobybrandon"
+  author_url: https://unsplash.com/@jacobybrandon
+  photo_url: https://unsplash.com/photos/aerial-photography-of-buildings-near-sea-Ab-W3gen18Q
+  position: center
+- id: eGGFZ5X2LnA
+  topic: ai
+  src: https://images.unsplash.com/photo-1697577418970-95d99b5a55cf
+  alt: AI 칩
+  author: "@omilaev"
+  author_url: https://unsplash.com/@omilaev
+  photo_url: https://unsplash.com/photos/a-computer-chip-with-the-letter-a-on-top-of-it-eGGFZ5X2LnA
+  position: center
+- id: nGoCBxiaRO0
+  topic: ai
+  src: https://images.unsplash.com/photo-1674027444485-cec3da58eef4
+  alt: 점과 선으로 된 구체 추상 이미지
+  author: "@growtika"
+  author_url: https://unsplash.com/@growtika
+  photo_url: https://unsplash.com/photos/an-abstract-image-of-a-sphere-with-dots-and-lines-nGoCBxiaRO0
+  position: center
+- id: XlCf9Zs4
+  topic: ai
+  src: https://images.unsplash.com/photo-1757466762489-52fea38071ad
+  alt: 빛나는 입자의 파란 물결
+  author: "@jonakoh"
+  author_url: https://unsplash.com/@jonakoh
+  photo_url: https://unsplash.com/photos/abstract-blue-waves-of-glowing-particles-qY-XlCf9Zs4
+  position: center
+- id: _0iV9LmPDn0
+  topic: ai
+  src: https://images.unsplash.com/photo-1677442135703-1787eea5ce01
+  alt: 회로 기판 위의 뇌 형상
+  author: "@steve_j"
+  author_url: https://unsplash.com/@steve_j
+  photo_url: https://unsplash.com/photos/a-computer-circuit-board-with-a-brain-on-it-_0iV9LmPDn0
+  position: center
+- id: CjWsslYVnPI
+  topic: ai
+  src: https://images.unsplash.com/photo-1737644467636-6b0053476bb2
+  alt: 검은 배경 앞의 흰 로봇
+  author: "@gabrielemalaspina"
+  author_url: https://unsplash.com/@gabrielemalaspina
+  photo_url: https://unsplash.com/photos/a-white-robot-is-standing-in-front-of-a-black-background-CjWsslYVnPI
+  position: center
+- id: tBvF46kmwBw
+  topic: ai
+  src: https://images.unsplash.com/photo-1727434032773-af3cd98375ba
+  alt: 컴퓨터 회로 기판 근접 사진
+  author: "@lukejonesdesign"
+  author_url: https://unsplash.com/@lukejonesdesign
+  photo_url: https://unsplash.com/photos/a-close-up-of-a-computer-circuit-board-tBvF46kmwBw
+  position: center
+- id: u9V8
+  topic: cloud
+  src: https://images.unsplash.com/photo-1584169417032-d34e8d805e8b
+  alt: 금속 랙이 늘어선 서버실 통로
+  author: "@ismailenesayhan"
+  author_url: https://unsplash.com/@ismailenesayhan
+  photo_url: https://unsplash.com/photos/server-room-aisle-with-metal-equipment-racks-lVZjvw-u9V8
+  position: center
+- id: M5tzZtFCOfs
+  topic: cloud
+  src: https://images.unsplash.com/photo-1558494949-ef010cbdcc31
+  alt: 네트워크 케이블
+  author: "@tvick"
+  author_url: https://unsplash.com/@tvick
+  photo_url: https://unsplash.com/photos/cable-network-M5tzZtFCOfs
+  position: center
+- id: VHmBX7FnXw0
+  topic: cloud
+  src: https://images.unsplash.com/photo-1762163516269-3c143e04175c
+  alt: 초록 불이 깜박이는 서버 랙
+  author: "@fslfsl"
+  author_url: https://unsplash.com/@fslfsl
+  photo_url: https://unsplash.com/photos/server-rack-with-blinking-green-lights-VHmBX7FnXw0
+  position: center
+- id: N9pLLb_M8DQ
+  topic: cloud
+  src: https://images.unsplash.com/photo-1715026323215-a2dbb71272f6
+  alt: 하늘에서 본 대형 산업 건물
+  author: "@geoffreymoffett"
+  author_url: https://unsplash.com/@geoffreymoffett
+  photo_url: https://unsplash.com/photos/an-aerial-view-of-a-large-industrial-building-N9pLLb_M8DQ
+  position: center
+- id: aWslrFhs1w4
+  topic: cloud
+  src: https://images.unsplash.com/photo-1564457461758-8ff96e439e83
+  alt: 파란 케이블 아래 네트워크 캐비닛이 늘어선 서버실
+  author: "@tvick"
+  author_url: https://unsplash.com/@tvick
+  photo_url: https://unsplash.com/photos/server-room-with-network-cabinets-aWslrFhs1w4
+  position: center
+- id: wPJ8
+  topic: cloud
+  src: https://images.unsplash.com/photo-1506399558188-acca6f8cbf41
+  alt: 데이터센터의 서버 랙 행렬
+  author: "@imgix"
+  author_url: https://unsplash.com/@imgix
+  photo_url: https://unsplash.com/photos/server-racks-in-data-center-klWUhr-wPJ8
+  position: center
+- id: ugJ5DkR8S_o
+  topic: defense
+  src: https://images.unsplash.com/photo-1551796880-ddd03f861ae7
+  alt: 비행하는 회색 제트기
+  author: "@ancientwanderer"
+  author_url: https://unsplash.com/@ancientwanderer
+  photo_url: https://unsplash.com/photos/flying-gray-jet-plane-ugJ5DkR8S_o
+  position: center
+- id: Tquhp9Kqkzk
+  topic: defense
+  src: https://images.unsplash.com/photo-1614121174144-bd53a169780e
+  alt: 산 위를 나는 SR-71
+  author: "@nasa"
+  author_url: https://unsplash.com/@nasa
+  photo_url: https://unsplash.com/photos/sr71-jet-above-mountains-Tquhp9Kqkzk
+  position: center
+- id: koH9rnGznfg
+  topic: defense
+  src: https://images.unsplash.com/photo-1776457613777-830364b95c6f
+  alt: 하늘을 나는 전투기
+  author: "@tylersphotographyus"
+  author_url: https://unsplash.com/@tylersphotographyus
+  photo_url: https://unsplash.com/photos/a-fighter-jet-flies-in-the-sky-koH9rnGznfg
+  position: center
+- id: txWO4iK5UD0
+  topic: defense
+  src: https://images.unsplash.com/photo-1617361229436-9f156c1a3df7
+  alt: 구름 아래 들판 위 검은 제트기
+  author: "@frapzsz"
+  author_url: https://unsplash.com/@frapzsz
+  photo_url: https://unsplash.com/photos/black-jet-plane-on-brown-field-under-white-clouds-during-daytime-txWO4iK5UD0
+  position: center
+- id: CPWOxjOwWUk
+  topic: defense
+  src: https://images.unsplash.com/photo-1724755216762-f719613f7426
+  alt: 파란 하늘을 가르는 전투기
+  author: "@big_t2"
+  author_url: https://unsplash.com/@big_t2
+  photo_url: https://unsplash.com/photos/a-fighter-jet-flying-through-a-blue-sky-CPWOxjOwWUk
+  position: center
+- id: DXa_QaVmM2A
+  topic: defense
+  src: https://images.unsplash.com/photo-1570158789564-391c2304f568
+  alt: 공중의 제트기
+  author: "@johntorcasio"
+  author_url: https://unsplash.com/@johntorcasio
+  photo_url: https://unsplash.com/photos/jet-on-mid-air-DXa_QaVmM2A
+  position: center
+- id: RFHFV7lVQBY
+  topic: coffee
+  src: https://images.unsplash.com/photo-1502462041640-b3d7e50d0662
+  alt: 갈색 컵의 라테 아트
+  author: "@jonasjacobsson"
+  author_url: https://unsplash.com/@jonasjacobsson
+  photo_url: https://unsplash.com/photos/latte-art-in-brown-cup-in-macro-photography-RFHFV7lVQBY
+  position: center
+- id: KixfBEdyp64
+  topic: coffee
+  src: https://images.unsplash.com/photo-1497935586351-b67a49e012bf
+  alt: 나무 판 위 원두와 커피 가루
+  author: "@nate_dumlao"
+  author_url: https://unsplash.com/@nate_dumlao
+  photo_url: https://unsplash.com/photos/coffee-beans-beside-coffee-powder-on-brown-wooden-board-KixfBEdyp64
+  position: center
+- id: M
+  topic: coffee
+  src: https://images.unsplash.com/photo-1772134141698-c47b78663c55
+  alt: 유리잔에 내려지는 에스프레소
+  author: "@sizzle_king"
+  author_url: https://unsplash.com/@sizzle_king
+  photo_url: https://unsplash.com/photos/fresh-espresso-pouring-into-a-glass-UTy23CZhR-M
+  position: center
+- id: 1DP4g7A
+  topic: coffee
+  src: https://images.unsplash.com/photo-1610889556528-9a770e32642f
+  alt: 받침 위 유리 커피잔
+  author: "@adigold1"
+  author_url: https://unsplash.com/@adigold1
+  photo_url: https://unsplash.com/photos/clear-glass-cup-on-saucer-xKS-1DP4g7A
+  position: center
+- id: mhaOjLI
+  topic: coffee
+  src: https://images.unsplash.com/photo-1776548736734-0654a4d8b7ec
+  alt: 포터필터에서 내려지는 에스프레소
+  author: "@sizzle_king"
+  author_url: https://unsplash.com/@sizzle_king
+  photo_url: https://unsplash.com/photos/fresh-espresso-pouring-from-a-coffee-machine-portafilter-YkS-mhaOjLI
+  position: center
+- id: wiOEVPVRfW4
+  topic: coffee
+  src: https://images.unsplash.com/photo-1475296204602-08d15839e95f
+  alt: 머신에서 머그로 떨어지는 에스프레소
+  author: "@goldcoastmedialab"
+  author_url: https://unsplash.com/@goldcoastmedialab
+  photo_url: https://unsplash.com/photos/espresso-dripping-into-a-porcelain-mug-from-a-steel-machine-wiOEVPVRfW4
+  position: center
+- id: gdqEg45M
+  topic: coffee
+  src: https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04
+  alt: 커피가 담긴 흰 머그
+  author: "@__matthoffman__"
+  author_url: https://unsplash.com/@__matthoffman__
+  photo_url: https://unsplash.com/photos/white-ceramic-mug-fill-with-coffee-IE-gdqEg45M
+  position: center
+- id: rg9o76A
+  topic: coffee
+  src: https://images.unsplash.com/photo-1595928642581-f50f4f3453a5
+  alt: 나무 테이블 위 흰 커피잔
+  author: "@tabithaturnervisuals"
+  author_url: https://unsplash.com/@tabithaturnervisuals
+  photo_url: https://unsplash.com/photos/white-ceramic-cup-on-brown-wooden-table-KWZ-rg9o76A
+  position: center
+- id: qE1jxYXiwOA
+  topic: coffee
+  src: https://images.unsplash.com/photo-1521017432531-fbd92d768814
+  alt: 카페 안의 사람들
+  author: "@sevcovic23"
+  author_url: https://unsplash.com/@sevcovic23
+  photo_url: https://unsplash.com/photos/people-inside-cafe-qE1jxYXiwOA
+  position: center
+- id: niAkR1H24tE
+  topic: coffee
+  src: https://images.unsplash.com/photo-1553742198-6eea5ac42a24
+  alt: 커피가 담긴 흰 잔
+  author: "@gabimirandan"
+  author_url: https://unsplash.com/@gabimirandan
+  photo_url: https://unsplash.com/photos/white-ceramic-teacup-filled-with-brown-coffee-niAkR1H24tE
+  position: center
+- id: YrtFlrLo2DQ
+  topic: dj
+  src: https://images.unsplash.com/photo-1470225620780-dba8ba36b745
+  alt: 붉은 조명 속 DJ의 실루엣
+  author: "@marcelalaskoski"
+  author_url: https://unsplash.com/@marcelalaskoski
+  photo_url: https://unsplash.com/photos/selective-focus-silhouette-photography-of-man-playing-red-lighted-dj-terminal-YrtFlrLo2DQ
+  position: center
+- id: 2Rtc0Cdhmc4
+  topic: dj
+  src: https://images.unsplash.com/photo-1571266028243-d220c6a7edbf
+  alt: 켜진 DJ 믹서
+  author: "@mrbroker"
+  author_url: https://unsplash.com/@mrbroker
+  photo_url: https://unsplash.com/photos/turned-on-dj-mixer-2Rtc0Cdhmc4
+  position: center
+- id: U
+  topic: dj
+  src: https://images.unsplash.com/photo-1777734448523-6b441c719d8d
+  alt: 화려한 조명 속에서 믹싱하는 DJ
+  author: "@wvtvnvbe"
+  author_url: https://unsplash.com/@wvtvnvbe
+  photo_url: https://unsplash.com/photos/dj-mixing-music-with-colorful-lights-980HYjxdT-U
+  position: center
+- id: ttv1pX6tk7o
+  topic: dj
+  src: https://images.unsplash.com/photo-1544785349-c4a5301826fd
+  alt: 불 켜진 DJ 믹서
+  author: "@krysamon"
+  author_url: https://unsplash.com/@krysamon
+  photo_url: https://unsplash.com/photos/lighted-dj-mixer-ttv1pX6tk7o
+  position: center
+- id: 1o8258tug6M
+  topic: dj
+  src: https://images.unsplash.com/photo-1778812268889-79d82e05216f
+  alt: 노을을 배경으로 놓인 DJ 장비
+  author: "@konay"
+  author_url: https://unsplash.com/@konay
+  photo_url: https://unsplash.com/photos/dj-equipment-set-up-against-a-sunset-backdrop-1o8258tug6M
+  position: center
+- id: gySsQUlY_y8
+  topic: dj
+  src: https://images.unsplash.com/photo-1766055483759-181ee5dbd1d2
+  alt: 네온 조명의 턴테이블과 믹서
+  author: "@true_zuzu"
+  author_url: https://unsplash.com/@true_zuzu
+  photo_url: https://unsplash.com/photos/dj-turntables-and-mixer-illuminated-by-neon-lights-gySsQUlY_y8
+  position: center
+- id: iKuT7niw8vE
+  topic: dj
+  src: https://images.unsplash.com/photo-1553190842-24c3f93ba116
+  alt: DJ 컨트롤러
+  author: "@jorikkleen"
+  author_url: https://unsplash.com/@jorikkleen
+  photo_url: https://unsplash.com/photos/dj-controller-iKuT7niw8vE
+  position: center
+- id: Y
+  topic: dj
+  src: https://images.unsplash.com/photo-1571397133301-3f838ea96f56
+  alt: DJ 믹서 근접 사진
+  author: "@perfectcoding"
+  author_url: https://unsplash.com/@perfectcoding
+  photo_url: https://unsplash.com/photos/closeup-photo-of-dj-mixer-6weyVIC3N-Y
+  position: center
+- id: DGKJzOmjyS4
+  topic: dj
+  src: https://images.unsplash.com/photo-1541126274323-dbac58d14741
+  alt: DJ 컨트롤러를 다루는 사람
+  author: "@rominaveliz"
+  author_url: https://unsplash.com/@rominaveliz
+  photo_url: https://unsplash.com/photos/man-controlling-dj-controller-DGKJzOmjyS4
+  position: center

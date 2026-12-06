@@ -65,7 +65,11 @@ a:hover { color: var(--ink); text-decoration-color: var(--ink); }
 .pcover.v-2::before { background: conic-gradient(from 210deg at 70% 60%, var(--tc) 0deg, var(--tc2) 110deg, var(--tc) 250deg); filter: saturate(.9); }
 .pcover.v-3::before { background: linear-gradient(120deg, var(--tc2) 0%, var(--tc) 55%, #111 130%); }
 .pcover.is-mix::before { background: linear-gradient(115deg, var(--t-economy) 0%, var(--t-tech) 35%, var(--t-coffee) 65%, var(--t-dj) 100%); }
-.pcover[style]::before { display: none; }
+.pcover.has-photo { background: #eee; }
+.pcover.has-photo::before { display: none; }
+.pcover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.pcover-credit { margin: var(--space-2) 0 0; font-size: 12px; color: var(--muted); text-align: right; }
+.pcover-credit a { color: var(--muted); }
 .pcover-word, .pcover-date { position: absolute; z-index: 1; color: #fff; letter-spacing: -0.03em; }
 .pcover-word { left: 20px; top: 16px; font-size: 14px; font-weight: 600; opacity: .9; letter-spacing: 0; }
 .pcover-date { left: 18px; bottom: 6px; font-size: unquote("clamp(56px, 5vw, 88px)"); font-weight: 800; line-height: 1; opacity: .95; font-variant-numeric: tabular-nums; }
