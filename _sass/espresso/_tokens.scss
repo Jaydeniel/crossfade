@@ -1,23 +1,23 @@
-// Crossfade 카드 디자인 (DESIGN.md). 이전 Annual Report 토큰 이름은 그대로 두고 값만 바꿨다.
+// Crossfade 카드 디자인 (DESIGN.md, 에디토리얼 블로그 레퍼런스 코드 기준). 이전 Annual Report 토큰 이름은 그대로 두고 값만 바꿨다.
 // 원칙: 흰 바탕, 굵고 촘촘한 산세리프 헤드라인, 둥근 이미지 카드. 색은 주제 커버(--t-*)에만 쓴다.
 :root {
   // 색 (원본 토큰 이름 그대로)
-  --surface: #ffffff; // 흰 바탕
-  --surface-tint: #f5f5f4; // 인용·팁 상자 바탕
-  --ink: #0b0b0b; // 헤드라인
-  --text: #3d3d3d; // 본문
-  --muted: #737373; // 메타·출처
-  --evergreen: #0b0b0b; // (이전 강조색 자리) 잉크와 같다
+  --surface: #f9f9f9; // 배경 (surface)
+  --surface-tint: #f3f3f3; // 카드 이미지 자리·인용 상자 (surface-container-low)
+  --ink: #1a1c1c; // 헤드라인 (on-surface)
+  --text: #1a1c1c; // 본문
+  --muted: #444748; // 메타·보조 (on-surface-variant)
+  --evergreen: #000000; // (이전 강조색 자리) primary
   --chart-2: #8a5a2b;       // 차트 2번 (커피 시장 차트)
   --mint: #d8c3a5;          // 차트 3번
-  --gold: #0b0b0b; // (이전 키라인 자리) 잉크
-  --rule: #e7e7e5; // 1px 구분선
+  --gold: #000000; // primary
+  --rule: #c4c7c7; // 구분선 (outline-variant)
 
   // 선 (그림자 대신 쓰는 유일한 구분 장치)
-  --rule-hairline: 1px solid #e7e7e5; // 
-  --rule-strong: 2px solid #0b0b0b; // 
-  --rule-accent: 3px solid #0b0b0b; // 
-  --keyline: 3px solid #0b0b0b; // 
+  --rule-hairline: 1px solid #c4c7c7;
+  --rule-strong: 2px solid #000000;
+  --rule-accent: 2px solid #000000;
+  --keyline: 2px solid #000000;
   --rule-double: 3px double #141414;
 
   // 주제색: 키커·섹션 띠·필터에만. 본문 글자에는 쓰지 않는다
@@ -27,9 +27,9 @@
   --t-dj: #d6336c; // DJ
 
   // 서체: 원본은 DM Serif Display / DM Sans. 한글 글리프가 없어 Noto Serif KR / Pretendard로 받친다.
-  --font-serif: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif; // 카드 디자인은 한 서체만 쓴다
-  --font-mast: "Pretendard Variable", Pretendard, sans-serif; // 
-  --font-sans: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", Arial, Helvetica, sans-serif;
+  --font-serif: var(--font-sans);
+  --font-mast: var(--font-sans);
+  --font-sans: "Inter", "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif; // 라틴 Inter, 한글 Pretendard
 
   // 글자 크기: 원본은 인쇄 기준(본문 15px, 노트 10px). 웹 읽기에 맞춰 한 단계 키움.
   --fs-body: 17px;
@@ -54,8 +54,9 @@
   // 형태: 둥근 모서리 없음
   --radius-none: 0px; // 
   --width-content: 720px;
-  --width-page: 1200px;
-  --radius: 10px;   // 카드 이미지·히어로·버튼
+  --width-page: 1280px;  // max-w-7xl
+  --radius-xl: 8px;  // 히어로
+  --radius: 4px; // rounded-lg: 카드 이미지·칩·버튼
   --width-article: 760px;
   --width-hero: 1080px;
 }

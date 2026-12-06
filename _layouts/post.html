@@ -19,7 +19,7 @@ layout: default
   {%- assign first_line = content | split: 'id="오늘의-한-줄"' -%}
   {%- if first_line.size > 1 -%}{%- assign deck = first_line[1] | split: '<li>' | slice: 1 | first | split: '</li>' | first | strip_html | strip -%}{%- endif -%}
   <header class="article-head">
-    <p class="card-meta">{{ k.name }} 브리핑<span class="dot">•</span>{% include topic-labels.html topics=page.topics %}</p>
+    <p class="card-meta">{{ k.name }} 브리핑<span class="dot">·</span>{% include topic-labels.html topics=page.topics %}</p>
     <h1 class="article-title">{{ page.title }}</h1>
     {%- if deck and deck != "" %}<p class="article-deck">{{ deck }}</p>{% endif %}
     <div class="byline">
