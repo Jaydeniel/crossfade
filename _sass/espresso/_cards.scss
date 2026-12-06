@@ -347,3 +347,19 @@ body.layout-post .site-main { padding: 32px 0 64px; }
   .author-row { flex-direction: column; align-items: flex-start; }
   .footer-inner { flex-direction: column; text-align: center; }
 }
+
+// ───────── 모바일 홈 (레퍼런스 아티클 코드의 모바일 값을 메인에 적용, 2026-12-06) ─────────
+// 흰 바탕 · 칩은 레퍼런스 태그 모양 · 맨 위 글은 기사 머리처럼(16:9 사진, 검은 배지, 24/30 제목, 아래 구분선)
+@media (max-width: 767px) {
+  body.layout-home { background: #fff; }
+  .layout-home .topic-filter { gap: 8px; margin-bottom: 24px; }
+  .layout-home .topic-filter button { padding: 6px 12px; font-size: 12px; line-height: 16px; font-weight: 400; }
+  .layout-home .card-grid > .card.is-lead { padding-bottom: 32px; border-bottom: 1px solid var(--rule); }
+  .layout-home .card.is-lead .pcover { aspect-ratio: 16 / 9; }
+  .layout-home .card.is-lead .card-meta { gap: 8px 12px; }
+  .layout-home .card.is-lead .card-meta .dot { color: var(--rule); }
+  .layout-home .card.is-lead .card-meta .topic-label { background: #000; color: #fff; font-size: 12px; line-height: 16px; padding: 4px 10px; border-radius: var(--radius); }
+  .layout-home .card.is-lead .card-meta .topic-label + .topic-label { margin-left: -6px; }
+  .layout-home .card.is-lead .card-meta .topic-label + .topic-label::before { content: none; }
+  .layout-home .card.is-lead .card-title { margin-top: 12px; font-size: 24px; line-height: 30px; letter-spacing: -0.015em; }
+}

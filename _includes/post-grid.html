@@ -1,6 +1,6 @@
 <div class="card-grid" id="{{ include.id }}">
   {%- for post in site.posts -%}
-  {% include post-card.html post=post %}
+  {% include post-card.html post=post lead=forloop.first %}
   {%- else -%}
   <p class="empty">아직 올라온 글이 없습니다.</p>
   {%- endfor -%}
