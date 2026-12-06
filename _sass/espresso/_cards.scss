@@ -202,3 +202,96 @@ a:hover { color: var(--ink); text-decoration-color: var(--ink); }
   .site-main { padding: 48px 0; }
   .footer-inner { flex-direction: column; text-align: center; }
 }
+
+// ───────── 기사 (레퍼런스: 에디토리얼 아티클 코드, 2026-12-06 본인 제공) ─────────
+// 머리 896px(max-w-4xl) · 히어로 1024px(max-w-5xl) · 본문 768px(max-w-3xl). 배경 흰색.
+body.layout-post { background: #fff; }
+body.layout-post .site-main { padding: 32px 0 64px; }
+.article-top { max-width: 896px; margin: 0 auto; }
+.back-link { margin: 0 0 32px; }
+.back-link a { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; line-height: 18px; font-weight: 500; color: var(--muted); text-decoration: none; transition: color .2s; }
+.back-link a:hover { color: var(--ink); }
+.article-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 16px; font-size: 12px; line-height: 16px; color: var(--muted); }
+.article-meta time { font-size: inherit; color: inherit; }
+.article-meta .sep { color: var(--rule); }
+.badge { background: #000; color: #fff; font-size: 12px; line-height: 16px; padding: 4px 10px; border-radius: var(--radius); }
+.article-title { margin: 0 0 32px; font-size: 56px; line-height: 60px; font-weight: 600; letter-spacing: -0.03em; }
+.author-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 32px; border-bottom: 1px solid var(--rule); }
+.author { display: flex; align-items: center; gap: 12px; }
+.author p { margin: 0; }
+.author .avatar { width: 44px; height: 44px; border: 1px solid var(--rule); }
+.author-name { font-size: 13px; line-height: 18px; font-weight: 500; color: var(--ink); }
+.author-role { font-size: 12px; line-height: 16px; color: var(--muted); }
+.share { display: flex; gap: 8px; }
+.icon-btn { width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--rule); border-radius: var(--radius); background: transparent; color: var(--muted); cursor: pointer; padding: 0; text-decoration: none; transition: color .2s, border-color .2s; }
+.icon-btn:hover, .icon-btn.copied { color: var(--ink); border-color: var(--ink); }
+
+.article-hero { max-width: 1024px; margin: 40px auto; }
+.pcover-hero { aspect-ratio: 16 / 9; border-radius: var(--radius); background-color: #eee; }
+.pcover-credit { margin-top: 12px; text-align: left; font-size: 12px; line-height: 16px; }
+
+// 목차는 레퍼런스에 없어 넓은 화면에서는 숨기고, 좁은 화면의 떠 있는 버튼만 남긴다
+.post-toc { display: none !important; }
+
+// 본문
+.post-body { max-width: 768px; margin: 0 auto; font-size: 18px; line-height: 28px; color: var(--muted); }
+.post-body > * + *, .post-body .sec > * + * { margin-top: 32px; }
+.post-body .sec { margin-top: 32px; }
+.post-body p, .post-body li { font-size: 18px; line-height: 1.75; }
+.post-body strong, .post-body b { color: var(--ink); font-weight: 600; }
+.post-intro { margin-top: 0; }
+.post-intro blockquote { border: 0; padding: 0; background: none; font-size: 18px; color: var(--ink); }
+.post-body .sec > h2, .post-body .basics-left h2 { font-size: 24px !important; line-height: 30px; font-weight: 600; letter-spacing: -0.015em; color: var(--ink); padding: 24px 0 0 !important; margin: 0 !important; }
+.post-body h3, .basics-body h3 { font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); }
+.post-body a { color: var(--ink); text-decoration-color: var(--rule); }
+.post-body a:hover { text-decoration-color: var(--ink); }
+
+// 오늘의 한 줄 = 풀 인용(왼쪽 2px 회색 선)
+.sec-summary { background: none; border-left: 2px solid var(--rule) !important; padding: 4px 0 4px 24px !important; margin: 40px 0 !important; }
+.post-body .sec-summary > h2 { font-size: 12px !important; line-height: 16px; font-weight: 400; color: var(--muted) !important; padding: 0 !important; margin: 0 0 8px !important; }
+.sec-summary ul { margin: 0 !important; }
+.sec-summary li { font-size: 20px; line-height: 1.625; font-weight: 400; color: var(--ink); }
+.sec-summary li + li { margin-top: 12px; }
+
+// 소식
+.sec-news > ul { margin-top: 16px !important; }
+.sec-news > ul > li { padding: 0; }
+.sec-news > ul > li + li { margin-top: 32px; }
+.sec-news li > ul { background: none; border-left: 2px solid var(--rule); padding: 0 0 0 24px; margin-top: 16px; }
+.sec-news li > ul > li { font-size: 16px; line-height: 1.625; color: var(--muted); }
+.tip-label { font-size: 12px; font-weight: 400; color: var(--muted); }
+.src { font-size: 12px; }
+
+// 커피 컬럼·일정
+.basics-kicker { font-size: 12px; }
+.basics-body p { font-size: 18px; }
+.sec-schedule > ul > li { padding: 12px 0; }
+.prose blockquote:not(.post-intro blockquote) { background: none; border-left: 2px solid var(--rule); padding: 4px 0 4px 24px; font-size: 20px; color: var(--ink); }
+.post-body figure figcaption { margin-top: 12px; font-size: 12px; line-height: 16px; color: var(--muted); }
+.post-body img { border-radius: var(--radius); }
+.post-disclaimer { margin-top: 40px; font-size: 12px; line-height: 16px; }
+
+// 키워드 (Tags)
+.post-tags { max-width: 768px; margin: 40px auto 0; padding-top: 32px; border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.post-tags:empty { display: none; }
+.tags-label { margin-right: 8px; font-size: 12px; line-height: 16px; color: var(--muted); }
+.post-tags a { padding: 6px 12px; border: 1px solid var(--rule); border-radius: var(--radius); font-size: 12px; line-height: 16px; color: var(--ink); text-decoration: none; transition: border-color .2s; }
+.post-tags a:hover { border-color: #000; }
+
+// 관련 글
+.related { margin-top: 80px; padding-top: 48px; border-top: 1px solid var(--rule); }
+.related-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 32px; }
+.related-head h2 { font-size: 24px; line-height: 30px; font-weight: 600; letter-spacing: -0.015em; }
+.related-head a { font-size: 13px; line-height: 18px; font-weight: 500; color: var(--muted); text-decoration: none; }
+.related-head a:hover { color: var(--ink); }
+.related .card-meta { margin-top: 16px; }
+.related .card-link:hover .card-title { color: #5f5e5e; }
+
+@media (max-width: 767px) {
+  body.layout-post .wrap { padding: 0 16px; }
+  .article-title { font-size: 36px; line-height: 40px; letter-spacing: -0.025em; }
+  .article-hero { margin: 40px 0; }
+  .pcover-hero { aspect-ratio: 16 / 9; border-radius: var(--radius); }
+  .post-body p, .post-body li { font-size: 17px; }
+  .sec-summary li { font-size: 18px; }
+}

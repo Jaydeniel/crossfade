@@ -81,10 +81,16 @@
   }
   document.querySelectorAll('.copy-link').forEach(function (btn) {
     var label = btn.textContent;
+    var isIcon = btn.classList.contains('icon-btn');
+    var aria = btn.getAttribute('aria-label');
     function show(text, ok) {
-      btn.textContent = text;
+      // 아이콘 버튼은 그림을 지우지 않고 이름표와 테두리만 바꾼다
+      if (isIcon) { btn.setAttribute('aria-label', text); btn.title = text; } else { btn.textContent = text; }
       btn.classList.toggle('copied', ok);
-      setTimeout(function () { btn.textContent = label; btn.classList.remove('copied'); }, 2000);
+      setTimeout(function () {
+        if (isIcon) { btn.setAttribute('aria-label', aria); btn.title = aria; } else { btn.textContent = label; }
+        btn.classList.remove('copied');
+      }, 2000);
     }
     btn.addEventListener('click', function () {
       var url = btn.getAttribute('data-url') || location.href;
@@ -197,4 +203,18 @@
   } else {
     setVisible(true);
   }
+})();
+
+// 공유 버튼: 기기 공유 창(지원 시), 아니면 링크 복사 버튼을 대신 누른다
+(function () {
+  document.querySelectorAll('.share-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var url = btn.getAttribute('data-url') || location.href;
+      if (navigator.share) {
+        navigator.share({ title: btn.getAttribute('data-title') || document.title, url: url }).catch(function () {});
+      } else {
+        var copy = document.querySelector('.copy-link'); if (copy) copy.click();
+      }
+    });
+  });
 })();
