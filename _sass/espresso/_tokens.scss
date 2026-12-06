@@ -1,34 +1,34 @@
-// Crossfade 뉴스 매거진 디자인 (DESIGN.md). 이전 Annual Report 토큰 이름은 그대로 두고 값만 바꿨다.
-// 원칙: 미색 신문지 위에 검은 활자와 선. 그림자·그라디언트·둥근 모서리 없음. 색은 주제 표시(--t-*)에만 쓴다.
+// Crossfade 카드 디자인 (DESIGN.md). 이전 Annual Report 토큰 이름은 그대로 두고 값만 바꿨다.
+// 원칙: 흰 바탕, 굵고 촘촘한 산세리프 헤드라인, 둥근 이미지 카드. 색은 주제 커버(--t-*)에만 쓴다.
 :root {
   // 색 (원본 토큰 이름 그대로)
-  --surface: #fbfaf6;       // 신문지 미색
-  --surface-tint: #f1eee5;  // 표 음영·코드
-  --ink: #141414;           // 헤드라인, 선
-  --text: #2b2b2b;          // 본문
-  --muted: #6b6760;         // 노트, 출처
-  --evergreen: #141414;     // (이전 강조색 자리) 이제 잉크와 같다. 주제색은 아래 --t-*
+  --surface: #ffffff; // 흰 바탕
+  --surface-tint: #f5f5f4; // 인용·팁 상자 바탕
+  --ink: #0b0b0b; // 헤드라인
+  --text: #3d3d3d; // 본문
+  --muted: #737373; // 메타·출처
+  --evergreen: #0b0b0b; // (이전 강조색 자리) 잉크와 같다
   --chart-2: #8a5a2b;       // 차트 2번 (커피 시장 차트)
   --mint: #d8c3a5;          // 차트 3번
-  --gold: #b8202e;          // 마스트헤드 키라인 (신문 빨강, 텍스트 금지)
-  --rule: #d6d1c4;          // 1px 행 구분선
+  --gold: #0b0b0b; // (이전 키라인 자리) 잉크
+  --rule: #e7e7e5; // 1px 구분선
 
   // 선 (그림자 대신 쓰는 유일한 구분 장치)
-  --rule-hairline: 1px solid #d6d1c4;
-  --rule-strong: 2px solid #141414;
-  --rule-accent: 3px solid #141414;
-  --keyline: 4px solid #b8202e;
+  --rule-hairline: 1px solid #e7e7e5; // 
+  --rule-strong: 2px solid #0b0b0b; // 
+  --rule-accent: 3px solid #0b0b0b; // 
+  --keyline: 3px solid #0b0b0b; // 
   --rule-double: 3px double #141414;
 
   // 주제색: 키커·섹션 띠·필터에만. 본문 글자에는 쓰지 않는다
-  --t-economy: #1f4e8c;
-  --t-tech: #0f6b63;
-  --t-coffee: #8a5a2b;
-  --t-dj: #a3245e;
+  --t-economy: #3b5bdb; // 경제
+  --t-tech: #0c8a7c; // 기술
+  --t-coffee: #9a6233; // 커피
+  --t-dj: #d6336c; // DJ
 
   // 서체: 원본은 DM Serif Display / DM Sans. 한글 글리프가 없어 Noto Serif KR / Pretendard로 받친다.
-  --font-serif: "Noto Serif KR", Georgia, "Times New Roman", serif;
-  --font-mast: "Playfair Display", "Noto Serif KR", Georgia, serif;
+  --font-serif: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif; // 카드 디자인은 한 서체만 쓴다
+  --font-mast: "Pretendard Variable", Pretendard, sans-serif; // 
   --font-sans: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", Arial, Helvetica, sans-serif;
 
   // 글자 크기: 원본은 인쇄 기준(본문 15px, 노트 10px). 웹 읽기에 맞춰 한 단계 키움.
@@ -52,7 +52,10 @@
   --keyline-width: 72px;
 
   // 형태: 둥근 모서리 없음
-  --radius-none: 0px;
+  --radius-none: 0px; // 
   --width-content: 720px;
-  --width-page: 1180px;
+  --width-page: 1200px;
+  --radius: 10px;   // 카드 이미지·히어로·버튼
+  --width-article: 760px;
+  --width-hero: 1080px;
 }

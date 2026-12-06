@@ -16,18 +16,25 @@ layout: default
 {%- assign read_min = char_count | divided_by: 500 | plus: 1 -%}
 <article class="post">
   {%- assign k = site.kinds | where: 'id', page.kind | first %}
-  <header class="post-header article-head">
-    <p class="kicker">{{ k.name }} 브리핑 · {% include topic-labels.html topics=page.topics %}</p>
-    <h1 class="post-title">{{ page.title }}</h1>
-    {%- if page.concept %}<p class="article-deck">{% if page.field %}커피 컬럼{% else %}오늘의 기초 지식{% endif %} — {{ page.concept }}</p>{% endif %}
-    <p class="post-meta">
-      <span>{{ site.title }} 제 {{ series_no }}호</span>
-      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y년 %-m월 %-d일" }}</time>
-      <span>읽는 시간 {{ read_min }}분</span>
-      {%- if page.stage %}{% include stage-badge.html stage=page.stage %}{% endif %}
-      <button type="button" class="copy-link" data-url="{{ page.url | absolute_url }}">링크 복사</button>
-    </p>
+  {%- assign first_line = content | split: 'id="오늘의-한-줄"' -%}
+  {%- if first_line.size > 1 -%}{%- assign deck = first_line[1] | split: '<li>' | slice: 1 | first | split: '</li>' | first | strip_html | strip -%}{%- endif -%}
+  <header class="article-head">
+    <p class="card-meta">{{ k.name }} 브리핑<span class="dot">•</span>{% include topic-labels.html topics=page.topics %}</p>
+    <h1 class="article-title">{{ page.title }}</h1>
+    {%- if deck and deck != "" %}<p class="article-deck">{{ deck }}</p>{% endif %}
+    <div class="byline">
+      <div class="byline-who">
+        <span class="avatar" aria-hidden="true">C</span>
+        <div><b>{{ site.title }}</b><small>{{ k.name }} 브리핑 · 제 {{ series_no }}호</small></div>
+      </div>
+      <div class="byline-meta">
+        <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y년 %-m월 %-d일" }}</time></span>
+        <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>{{ read_min }}분 읽기</span>
+        <button type="button" class="copy-link" data-url="{{ page.url | absolute_url }}">링크 복사</button>
+      </div>
+    </div>
   </header>
+  <div class="article-hero">{% include cover.html post=page size="hero" %}</div>
 
   {%- comment -%} 섹션 바로가기: 본문 h2의 id와 글자를 그대로 쓴다 {%- endcomment -%}
   {%- if chunks.size > 2 %}

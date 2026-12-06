@@ -1,0 +1,11 @@
+{%- assign post = include.post -%}
+{%- assign k = site.kinds | where: 'id', post.kind | first -%}
+{%- assign chars = post.content | strip_html | strip_newlines | size -%}
+{%- assign mins = chars | divided_by: 500 | plus: 1 -%}
+<article class="card" data-topics="{{ post.topics | join: ' ' }}" data-kind="{{ post.kind }}">
+  <a class="card-link" href="{{ post.url | relative_url }}">
+    {% include cover.html post=post size="card" %}
+    <p class="card-meta">{% include topic-labels.html topics=post.topics %}<span class="dot">•</span><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time><span class="dot">•</span>{{ mins }}분</p>
+    <h3 class="card-title">{{ post.title }}</h3>
+  </a>
+</article>

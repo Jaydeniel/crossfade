@@ -1,0 +1,18 @@
+{%- comment -%}
+  카드·히어로 커버. include.post, include.size(card|hero).
+  글에 cover(이미지 주소)가 있으면 그 사진, 없으면 주제색 커버를 만든다(결정: 사진 풀은 주제별로 따로 채운다).
+  주제가 둘 이상인 통합 데일리는 네 주제색이 섞인 커버.
+{%- endcomment -%}
+{%- assign cp = include.post -%}
+{%- assign main = cp.topics.first | default: 'coffee' -%}
+{%- for t in site.topics -%}{%- for c in t.children -%}{%- if c.id == main -%}{%- assign main = t.id -%}{%- endif -%}{%- endfor -%}{%- endfor -%}
+{%- assign tcount = 0 -%}
+{%- for id in cp.topics -%}{%- for t in site.topics -%}{%- if t.id == id -%}{%- assign tcount = tcount | plus: 1 -%}{%- endif -%}{%- endfor -%}{%- endfor -%}
+{%- assign variant = cp.date | date: '%j' | plus: 0 | modulo: 4 -%}
+{%- assign tname = site.topics | where: 'id', main | first -%}
+<div class="pcover pcover-{{ include.size | default: 'card' }} t-{{ main }} v-{{ variant }}{% if tcount > 1 %} is-mix{% endif %}"{% if cp.cover %} style="background-image:url('{{ cp.cover }}')"{% endif %}>
+  {%- unless cp.cover %}
+  <span class="pcover-word">{% if tcount > 1 %}Daily Mix{% else %}{{ tname.name }}{% endif %}</span>
+  <span class="pcover-date">{{ cp.date | date: "%m.%d" }}</span>
+  {%- endunless %}
+</div>

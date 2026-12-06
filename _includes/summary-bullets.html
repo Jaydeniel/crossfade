@@ -1,6 +1,0 @@
-{%- comment -%} 글 본문에서 "오늘의 한 줄" 목록만 뽑는다. 없으면 아무것도 내지 않는다 {%- endcomment -%}
-{%- assign s = include.post.content | split: 'id="오늘의-한-줄"' -%}
-{%- if s.size > 1 -%}
-{%- assign ul = s[1] | split: '</ul>' | first | split: '<ul>' | last -%}
-<ul class="lead-bullets">{{ ul }}</ul>
-{%- endif -%}

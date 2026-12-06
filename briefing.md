@@ -11,11 +11,4 @@ lede: 평일 아침 데일리 브리핑은 경제 · 기술 · 커피 · DJ 소�
   {%- endfor %}
 </div>
 {% include topic-filter.html target="briefing-list" %}
-<div class="post-list" id="briefing-list">
-  {%- for post in site.posts -%}
-  {% include post-row.html post=post %}
-  {%- else -%}
-  <p class="empty">아직 올라온 브리핑이 없습니다.</p>
-  {%- endfor -%}
-  <p class="empty filter-empty" hidden>이 조건에 맞는 글이 없습니다.</p>
-</div>
+{% include post-grid.html id="briefing-list" %}
