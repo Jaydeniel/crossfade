@@ -1,0 +1,6 @@
+{%- for id in include.topics -%}
+{%- for t in site.topics -%}
+{%- if t.id == id %}<span class="topic-label">{{ t.name }}</span>{% endif -%}
+{%- for c in t.children -%}{%- if c.id == id %}<span class="topic-label">{{ c.name }}</span>{% endif -%}{%- endfor -%}
+{%- endfor -%}
+{%- endfor -%}

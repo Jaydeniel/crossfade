@@ -1,6 +1,6 @@
 # Crossfade — 자체 디자인 시스템(DESIGN.md, Annual Report 적용판). GitHub Pages가 Jekyll로 빌드한다. 외부 테마 없음.
 title: Crossfade
-description: 커피·경제·기술 소식을 매일 아침 한 세트로 섞어 정리합니다.
+description: 경제 · 기술 · 커피 · DJ 소식을 매일 아침 한 세트로 섞어 정리합니다.
 lang: ko
 locale: ko_KR
 timezone: Asia/Seoul
@@ -13,26 +13,37 @@ kramdown:
   auto_ids: true
 sass:
   style: compressed
-# 주제 분류. 글의 front matter `topic`이 정한다. 기존 커피 글은 기본값으로 coffee.
+# 메뉴: 브리핑 · 업데이트 · 지표 · 이벤트 (콘텐츠 종류). 주제(topics)는 모든 메뉴에 공통으로 붙는 필터다.
+# 글 front matter: kind(daily|weekly), topics(아래 id 목록, 하위 주제는 상위 id도 함께 적는다. 예: [tech, ai]).
 topics:
-  - id: coffee
-    name: 커피
-    desc: 국내외 커피 산업 동향과 이슈, 커피 컬럼, 이달의 국내 커피 이벤트
   - id: economy
     name: 경제
-    desc: 환율·금리·원자재·증시 등 경제 지표와 국내외 경제 뉴스
   - id: tech
     name: 기술
-    desc: 피지컬 AI, AI 데이터센터 등 기술 동향
+    children:
+      - id: ai
+        name: AI
+      - id: cloud
+        name: 클라우드
+      - id: defense
+        name: 방산
+  - id: coffee
+    name: 커피
+  - id: dj
+    name: DJ
+kinds:
+  - id: daily
+    name: 데일리
   - id: weekly
     name: 주간
-    desc: 한 주의 소식을 묶어 읽는 주간 요약과 인사이트
+# 이전 블로그(espresso-vibe)에서 옮긴 커피 브리핑은 기본값으로 데일리·커피.
 defaults:
   - scope:
       path: ""
       type: posts
     values:
-      topic: coffee
+      kind: daily
+      topics: [coffee]
 plugins:
   - jekyll-feed
   - jekyll-seo-tag
@@ -41,3 +52,4 @@ exclude:
   - DESIGN.md
   - Gemfile
   - Gemfile.lock
+  - docs

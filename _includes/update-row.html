@@ -1,0 +1,9 @@
+{%- assign u = include.item -%}
+<li class="update-row" data-topics="{{ u.topics | join: ' ' }}">
+  <time datetime="{{ u.date }}">{{ u.date | date: "%m.%d" }}</time>
+  <div>
+    <p class="post-row-topic">{% include topic-labels.html topics=u.topics %} · {{ u.source }}</p>
+    <a href="{{ u.url }}">{{ u.title }}</a>
+    {%- if u.summary %}<p class="update-summary">{{ u.summary }}</p>{% endif %}
+  </div>
+</li>

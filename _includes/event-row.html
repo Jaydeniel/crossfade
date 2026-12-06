@@ -1,0 +1,9 @@
+{%- assign e = include.item -%}
+<li class="event-row" data-topics="{{ e.topics | join: ' ' }}">
+  <time datetime="{{ e.start }}">{{ e.start | date: "%m.%d" }}{% if e.end and e.end != e.start %}–{{ e.end | date: "%m.%d" }}{% endif %}</time>
+  <div>
+    <p class="post-row-topic">{% include topic-labels.html topics=e.topics %}{% if e.place %} · {{ e.place }}{% endif %}</p>
+    {% if e.url %}<a href="{{ e.url }}">{{ e.name }}</a>{% else %}<span>{{ e.name }}</span>{% endif %}
+    {%- if e.note %}<p class="update-summary">{{ e.note }}</p>{% endif %}
+  </div>
+</li>

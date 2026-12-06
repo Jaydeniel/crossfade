@@ -1,0 +1,8 @@
+# 업데이트 피드. 발행 스크립트가 맨 위에 추가한다. 한 항목:
+# - date: "2026-12-07"          # 원문 게재일
+#   topics: [tech, ai]          # _config.yml topics id. 하위 주제는 상위 id도 함께
+#   source: Anthropic           # 출처 이름
+#   title: "원문 제목(한국어 요약 제목)"
+#   url: https://...            # 원문
+#   summary: "한 줄 요약"
+[]
