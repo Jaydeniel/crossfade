@@ -20,6 +20,8 @@ a:hover { color: var(--ink); text-decoration-color: var(--ink); }
 .site-header { position: sticky; top: 0; z-index: 30; background: var(--surface); border-bottom: 1px solid var(--rule); }
 .header-inner { height: auto; padding-top: 16px; padding-bottom: 16px; gap: var(--space-6); }
 .brand { color: var(--ink); font-size: 18px; line-height: 24px; font-weight: 600; letter-spacing: -0.025em; }
+.header-actions { display: flex; align-items: center; gap: 16px; flex: none; }
+.menu-btn { display: none; appearance: none; background: none; border: 0; padding: 4px; color: var(--ink); cursor: pointer; line-height: 0; }
 .btn-subscribe { flex: none; background: #000; color: #fff; font-size: 13px; line-height: 18px; font-weight: 500; padding: 8px 16px; border-radius: var(--radius); text-decoration: none; transition: background .2s; }
 .btn-subscribe:hover { background: #1c1b1b; color: #fff; }
 .site-nav { gap: 32px; margin-left: auto; }
@@ -196,8 +198,6 @@ a:hover { color: var(--ink); text-decoration-color: var(--ink); }
 .footer-links a:hover { color: var(--ink); }
 
 @media (max-width: 767px) {
-  .header-inner { flex-wrap: wrap; row-gap: 12px; }
-  .site-nav { order: 3; width: 100%; margin-left: 0; gap: 24px; overflow-x: auto; scrollbar-width: none; }
   .display, .page-title, .article-title { font-size: 36px; line-height: 40px; letter-spacing: -0.025em; }
   .site-main { padding: 48px 0; }
   .footer-inner { flex-direction: column; text-align: center; }
@@ -294,4 +294,56 @@ body.layout-post .site-main { padding: 32px 0 64px; }
   .pcover-hero { aspect-ratio: 16 / 9; border-radius: var(--radius); }
   .post-body p, .post-body li { font-size: 17px; }
   .sec-summary li { font-size: 18px; }
+}
+
+// ───────── 모바일 (레퍼런스 코드의 기본값 = 640/768px 미만) ─────────
+@media (max-width: 767px) {
+  // 머리글: px-4 py-3.5, 메뉴는 햄버거로 펼친다
+  .site-header .wrap, .site-footer .wrap { padding-left: 16px; padding-right: 16px; }
+  .header-inner { position: relative; padding-top: 14px; padding-bottom: 14px; }
+  .header-actions { gap: 12px; }
+  .btn-subscribe { padding: 6px 14px; }
+  .menu-btn { display: inline-flex; }
+  .site-nav { display: none; position: absolute; left: 0; right: 0; top: 100%; margin: 0; padding: 8px 16px 16px; flex-direction: column; gap: 0; background: var(--surface); border-bottom: 1px solid var(--rule); }
+  .site-nav.is-open { display: flex; }
+  .site-nav a { padding: 12px 0; border-bottom: 1px solid #eee; font-size: 15px; }
+  .site-nav a:last-child { border-bottom: 0; }
+  .site-nav a[aria-current="page"] { border-bottom-color: #eee; font-weight: 600; }
+
+  // 홈·목록
+  .site-main { padding: 24px 0 48px; }
+  .wrap { padding: 0 16px; }
+  .hero-head { margin-bottom: 24px; }
+  .topic-filter, .kind-tabs { margin-bottom: 32px; }
+  .card-grid { gap: 32px 24px; }
+
+  // 기사: pt-6 pb-12
+  body.layout-post .site-main { padding: 24px 0 48px; }
+  .back-link { margin-bottom: 24px; }
+  .article-meta { margin-bottom: 12px; }
+  .article-title { margin-bottom: 24px; }
+  .author-row { padding-bottom: 24px; }
+  .article-hero { margin: 32px 0; }
+
+  // 본문: 16/24 · leading-relaxed, 블록 사이 24px
+  .post-body > * + *, .post-body .sec > * + * { margin-top: 24px; }
+  .post-body .sec { margin-top: 24px; }
+  .post-body p, .post-body li, .basics-body p { font-size: 16px; line-height: 1.625; }
+  .post-intro blockquote { font-size: 16px; }
+  .post-body .sec > h2, .post-body .basics-left h2 { padding-top: 16px !important; }
+  .sec-summary { padding: 4px 0 4px 16px !important; margin: 32px 0 !important; }
+  .sec-summary li { font-size: 18px; }
+  .sec-news li > ul { padding-left: 16px; }
+  .prose blockquote:not(.post-intro blockquote) { padding-left: 16px; font-size: 18px; }
+
+  // 키워드·관련 글
+  .post-tags { margin-top: 32px; padding-top: 24px; }
+  .related { margin-top: 56px; padding-top: 40px; }
+  .related-head { margin-bottom: 24px; }
+  .related .card-grid { gap: 32px 24px; }
+}
+@media (max-width: 639px) {
+  // 저자 줄: 세로로 쌓는다 (flex-col)
+  .author-row { flex-direction: column; align-items: flex-start; }
+  .footer-inner { flex-direction: column; text-align: center; }
 }
