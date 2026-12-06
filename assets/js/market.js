@@ -1,7 +1,7 @@
 // 홈 시장 개요 차트와 섹션 탭 (결정 0031). 데이터는 페이지에 박힌 market-data, 외부 호출 없음. 스크립트가 없어도 카드·표는 보인다.
 (function () {
-  // Annual Report 차트 색: ink, evergreen, chart-2, mint (DESIGN.md)
-  var C = { ink: '#141414', green: '#141414', c2: '#8a5a2b', mint: '#d8c3a5', muted: '#6b6760', grid: '#d6d1c4' }; // 매거진 팔레트 (DESIGN.md)
+  // 차트 색 (DESIGN.md): 검정 · 진회색 · 커피 주제색 · 연회색. 같은 차트 안 선끼리 겹치지 않게 서로 다른 값
+  var C = { ink: '#000000', green: '#5f5e5e', c2: '#9a6233', mint: '#c4c7c7', muted: '#a0a3a3', grid: '#e2e2e2' };
   var tabs = [].slice.call(document.querySelectorAll('.m-tabs a'));
   var sections = tabs.map(function (a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
   function setTab() {

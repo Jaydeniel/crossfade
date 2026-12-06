@@ -205,7 +205,6 @@ a:hover { color: var(--ink); text-decoration-color: var(--ink); }
 
 // ───────── 기사 (레퍼런스: 에디토리얼 아티클 코드, 2026-12-06 본인 제공) ─────────
 // 머리 896px(max-w-4xl) · 히어로 1024px(max-w-5xl) · 본문 768px(max-w-3xl). 배경 흰색.
-body.layout-post { background: #fff; }
 body.layout-post .site-main { padding: 32px 0 64px; }
 .article-top { max-width: 896px; margin: 0 auto; }
 .back-link { margin: 0 0 32px; }
@@ -345,11 +344,11 @@ body.layout-post .site-main { padding: 32px 0 64px; }
 }
 
 // ───────── 모바일 홈 (레퍼런스 아티클 코드의 모바일 값을 메인에 적용, 2026-12-06) ─────────
-// 흰 바탕 · 칩은 레퍼런스 태그 모양 · 맨 위 글은 기사 머리처럼(16:9 사진, 검은 배지, 24/30 제목, 아래 구분선)
+// 칩은 레퍼런스 태그 모양(모든 목록 페이지 공통) · 맨 위 글은 기사 머리처럼(16:9 사진, 검은 배지, 24/30 제목, 아래 구분선)
 @media (max-width: 767px) {
-  body.layout-home { background: #fff; }
-  .layout-home .topic-filter { gap: 8px; margin-bottom: 24px; }
-  .layout-home .topic-filter button { padding: 6px 12px; font-size: 12px; line-height: 16px; font-weight: 400; }
+  .topic-filter, .kind-tabs { gap: 8px; }
+  .layout-home .topic-filter { margin-bottom: 24px; }
+  .topic-filter button, .kind-tabs button { padding: 6px 12px; font-size: 12px; line-height: 16px; font-weight: 400; }
   .layout-home .card-grid > .card.is-lead { padding-bottom: 32px; border-bottom: 1px solid var(--rule); }
   .layout-home .card.is-lead .pcover { aspect-ratio: 16 / 9; }
   .layout-home .card.is-lead .card-meta { gap: 8px 12px; }
@@ -401,3 +400,60 @@ html.drawer-open { overflow: hidden; }
 .drawer-foot-row nav { display: flex; gap: 16px; }
 .drawer-foot-row a, .drawer-foot-row small { font-size: 12px; line-height: 16px; color: var(--muted); text-decoration: none; }
 .drawer-foot-row a:hover { color: var(--ink); }
+
+// ───────── 일관성 정리 (2026-12-06 점검) ─────────
+// 1) 바탕: 본문은 어디서나 흰색, 머리글·바닥글만 #f9f9f9 (레퍼런스와 같음)
+body { background: #fff; }
+// 2) 글 폭: 목록 행은 896px(max-w-4xl, 기사 머리와 같음), 읽는 글은 768px(max-w-3xl, 기사 본문과 같음)
+.update-list, #event-list, .keyword-index { max-width: 896px; }
+.page-body { max-width: 768px; }
+// 3) 목록 행 (업데이트·이벤트·키워드): 글자 크기를 정해진 단계로만. 날짜·메타 12/16, 제목 18/24, 요약 14/20
+.update-row, .event-row { grid-template-columns: 64px 1fr; gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--rule); }
+.update-row time, .event-row time, .keyword-group li time { font-size: 12px; line-height: 16px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.update-row time, .event-row time { padding-top: 2px; }
+.update-row .post-row-topic, .event-row .post-row-topic { margin: 0; font-size: 12px; line-height: 16px; font-weight: 400; color: var(--muted); }
+.update-row a, .event-row a, .event-row div > span { display: block; margin-top: 4px; font-size: 18px; line-height: 24px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; transition: color .2s; }
+.update-row a:hover, .event-row a:hover, .keyword-group li a:hover { color: var(--muted); }
+.update-summary { margin: 4px 0 0; font-size: 14px; line-height: 20px; color: var(--muted); }
+.event-month { margin: 40px 0 0; padding-bottom: 12px; border-bottom: 1px solid var(--rule); }
+.event-month:first-child { margin-top: 0; }
+// 키워드 페이지: 설명 문단은 다른 목록 페이지와 같은 크기, 묶음 제목 24/30, 행은 업데이트 행과 같은 리듬
+.layout-page .page-body > p.label:first-child { margin: 0 0 32px; font-size: 16px; line-height: 24px; font-weight: 400; color: var(--muted); }
+.keyword-index { margin-top: 0; }
+.keyword-group { padding: 32px 0 8px; border-top: 1px solid var(--rule); }
+.keyword-group:target h2 { color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.keyword-group h2 { font-size: 24px; line-height: 30px; letter-spacing: -0.015em; }
+.keyword-group h2 .note { margin-left: 8px; font-size: 12px; line-height: 16px; font-weight: 400; color: var(--muted); letter-spacing: 0; }
+.keyword-group ul { margin-top: 12px; }
+.keyword-group li { align-items: baseline; gap: 16px; padding: 10px 0; border-bottom: 1px solid #eee; }
+.keyword-group li:last-child { border-bottom: 0; }
+.keyword-group li time { flex: none; width: 80px; white-space: nowrap; }
+.keyword-group li a { font-size: 16px; line-height: 24px; font-weight: 500; color: var(--ink); text-decoration: none; transition: color .2s; }
+// 4) 읽는 글(소개 등): 기사 본문과 같은 18/28, 링크는 기사와 같은 밑줄
+.page-body p, .page-body li { font-size: 18px; line-height: 28px; }
+.page-body a, .m-section p a { color: var(--ink); text-decoration-color: var(--rule); text-underline-offset: 3px; }
+.page-body a:hover, .m-section p a:hover { text-decoration-color: var(--ink); }
+// 5) 지표 페이지: 섹션 제목은 '관련 글'과 같은 24/30, 굵은 밑줄 대신 1px 선. 카드는 4px 둥근 모서리
+.m-section > .m-wrap > h2 { font-size: 24px; line-height: 30px; letter-spacing: -0.015em; padding-bottom: 12px; border-bottom: 1px solid var(--rule); }
+.m-tabs { background: rgba(249, 249, 249, 0.96); }
+.m-tabs a { font-size: 13px; line-height: 18px; font-weight: 500; border-bottom-width: 2px; }
+.m-tabs a.is-active { color: #000; font-weight: 500; border-bottom-color: #000; }
+.m-kpis { gap: 16px; border: 0; }
+.m-kpi { border: 1px solid var(--rule); border-radius: var(--radius); background: #fff; }
+.m-kpi h3 { font-size: 13px; line-height: 18px; font-weight: 500; color: var(--muted); }
+.m-kpi-value { font-size: 32px; line-height: 38px; font-weight: 600; letter-spacing: -0.02em; }
+.m-kpi-sub { font-size: 12px; line-height: 16px; }
+.m-table thead th { border-bottom: 1px solid #000; }
+.m-table td[class^="t-"] { color: var(--ink); }
+
+@media (max-width: 767px) {
+  .update-row, .event-row { grid-template-columns: 1fr; gap: 4px; padding: 16px 0; }
+  .update-row time, .event-row time { padding-top: 0; }
+  .page-body p, .page-body li { font-size: 16px; line-height: 1.625; }
+  .keyword-group { padding-top: 24px; }
+  .keyword-group li { flex-direction: column; gap: 2px; }
+  .m-kpis, .m-kpis.n-5, .m-kpis.n-3 { gap: 12px; }
+  .m-kpi-value { font-size: 24px; line-height: 30px; }
+  .kind-tabs { margin-bottom: 12px; }
+}
+
