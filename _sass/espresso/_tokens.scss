@@ -1,35 +1,43 @@
-// Annual Report 디자인 시스템 (claude.ai 아티팩트 "Annual Report")을 웹 블로그에 옮긴 값. DESIGN.md 참고.
-// 원칙: 흰 종이 위에 선과 숫자. 그림자·그라디언트·둥근 모서리·어두운 배경 없음. 강조색은 evergreen 하나.
+// Crossfade 뉴스 매거진 디자인 (DESIGN.md). 이전 Annual Report 토큰 이름은 그대로 두고 값만 바꿨다.
+// 원칙: 미색 신문지 위에 검은 활자와 선. 그림자·그라디언트·둥근 모서리 없음. 색은 주제 표시(--t-*)에만 쓴다.
 :root {
   // 색 (원본 토큰 이름 그대로)
-  --surface: #ffffff;       // 모든 배경
-  --surface-tint: #eef4f1;  // 유일한 색면: 표의 당해 연도 열 음영에만
-  --ink: #0e2a22;           // 헤드라인, 큰 숫자
-  --text: #33443e;          // 본문
-  --muted: #6e7f78;         // 노트, 출처, 러닝 헤더
-  --evergreen: #0e4d3c;     // 유일한 강조: 거대 연도, 증감, 섹션명, 당해 막대
-  --chart-2: #4f9c7f;       // 차트 2번 (텍스트 금지)
-  --mint: #a8d5c2;          // 이전 연도 막대 (텍스트 금지)
-  --gold: #c9a227;          // 표지 키라인에만 (텍스트 금지)
-  --rule: #cfded7;          // 1px 행 구분선
+  --surface: #fbfaf6;       // 신문지 미색
+  --surface-tint: #f1eee5;  // 표 음영·코드
+  --ink: #141414;           // 헤드라인, 선
+  --text: #2b2b2b;          // 본문
+  --muted: #6b6760;         // 노트, 출처
+  --evergreen: #141414;     // (이전 강조색 자리) 이제 잉크와 같다. 주제색은 아래 --t-*
+  --chart-2: #8a5a2b;       // 차트 2번 (커피 시장 차트)
+  --mint: #d8c3a5;          // 차트 3번
+  --gold: #b8202e;          // 마스트헤드 키라인 (신문 빨강, 텍스트 금지)
+  --rule: #d6d1c4;          // 1px 행 구분선
 
   // 선 (그림자 대신 쓰는 유일한 구분 장치)
-  --rule-hairline: 1px solid #cfded7;
-  --rule-strong: 2px solid #0e2a22;
-  --rule-accent: 3px solid #0e4d3c;
-  --keyline: 4px solid #c9a227;
+  --rule-hairline: 1px solid #d6d1c4;
+  --rule-strong: 2px solid #141414;
+  --rule-accent: 3px solid #141414;
+  --keyline: 4px solid #b8202e;
+  --rule-double: 3px double #141414;
+
+  // 주제색: 키커·섹션 띠·필터에만. 본문 글자에는 쓰지 않는다
+  --t-economy: #1f4e8c;
+  --t-tech: #0f6b63;
+  --t-coffee: #8a5a2b;
+  --t-dj: #a3245e;
 
   // 서체: 원본은 DM Serif Display / DM Sans. 한글 글리프가 없어 Noto Serif KR / Pretendard로 받친다.
-  --font-serif: "DM Serif Display", "Noto Serif KR", Georgia, "Times New Roman", serif;
-  --font-sans: "DM Sans", "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", Arial, Helvetica, sans-serif;
+  --font-serif: "Noto Serif KR", Georgia, "Times New Roman", serif;
+  --font-mast: "Playfair Display", "Noto Serif KR", Georgia, serif;
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", Arial, Helvetica, sans-serif;
 
   // 글자 크기: 원본은 인쇄 기준(본문 15px, 노트 10px). 웹 읽기에 맞춰 한 단계 키움.
-  --fs-body: 16px;
+  --fs-body: 17px;
   --fs-label: 14px;
   --fs-table: 14px;
   --fs-note: 12px;
   --fs-running: 12px;
-  --fs-headline: clamp(28px, 1.6vw + 20px, 40px);
+  --fs-headline: clamp(30px, 2vw + 20px, 46px);
   --fs-section: 26px;
   --fs-figure: 40px;
   --fs-display-cover: clamp(34px, 2.4vw + 22px, 48px);
@@ -45,5 +53,6 @@
 
   // 형태: 둥근 모서리 없음
   --radius-none: 0px;
-  --width-content: 760px;
+  --width-content: 720px;
+  --width-page: 1180px;
 }

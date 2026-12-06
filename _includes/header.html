@@ -1,12 +1,26 @@
 {%- assign nav = "브리핑|/briefing/,업데이트|/updates/,지표|/market/,이벤트|/events/,소개|/about/" | split: "," -%}
-<header class="site-header">
-  <div class="wrap header-inner">
-    <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
-    <nav class="site-nav" aria-label="사이트">
-      {%- for item in nav %}
-      {%- assign parts = item | split: "|" %}
-      <a href="{{ parts[1] | relative_url }}"{% if page.url == parts[1] or parts[1] == '/briefing/' and page.layout == 'post' %} aria-current="page"{% endif %}>{{ parts[0] }}</a>
-      {%- endfor %}
-    </nav>
+{%- assign wd = "일,월,화,수,목,금,토" | split: "," -%}
+{%- assign w = site.time | date: "%w" | plus: 0 -%}
+{%- assign is_home = false -%}{%- if page.url == '/' -%}{%- assign is_home = true -%}{%- endif -%}
+<header class="masthead{% if is_home %} is-home{% endif %}">
+  <div class="wrap">
+    {%- if is_home %}
+    <div class="mast-top">
+      <span>{{ site.time | date: "%Y년 %-m월 %-d일" }} {{ wd[w] }}요일</span>
+      <span class="mast-topics">경제 · 기술 · 커피 · DJ</span>
+      <span>제 {{ site.posts.size }}호</span>
+    </div>
+    <a class="mast-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    <p class="mast-tagline">{{ site.description }}</p>
+    {%- endif %}
+    <div class="mast-bar">
+      {%- unless is_home %}<a class="mast-mini" href="{{ '/' | relative_url }}">{{ site.title }}</a>{% endunless %}
+      <nav class="site-nav" aria-label="사이트">
+        {%- for item in nav %}
+        {%- assign parts = item | split: "|" %}
+        <a href="{{ parts[1] | relative_url }}"{% if page.url == parts[1] or parts[1] == '/briefing/' and page.layout == 'post' %} aria-current="page"{% endif %}>{{ parts[0] }}</a>
+        {%- endfor %}
+      </nav>
+    </div>
   </div>
 </header>

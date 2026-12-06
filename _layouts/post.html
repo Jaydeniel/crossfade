@@ -15,32 +15,18 @@ layout: default
 {%- assign char_count = content | strip_html | strip_newlines | size -%}
 {%- assign read_min = char_count | divided_by: 500 | plus: 1 -%}
 <article class="post">
-  {%- comment -%} 브런치식 커버: 화면 폭을 채운 사진 위에 제목·정보. 사진은 front matter cover 우선, 없으면 _data/covers.yml에서 날짜로 돌려 쓴다 {%- endcomment -%}
-  {%- assign covers = site.data.covers -%}
-  {%- if page.cover -%}
-    {%- assign cover_src = page.cover -%}{%- assign cover_author = page.cover_credit -%}{%- assign cover_link = page.cover_credit_url -%}{%- assign cover_pos = page.cover_position | default: 'center' -%}{%- assign cover_alt = page.cover_alt | default: '' -%}
-  {%- elsif covers and covers.size > 0 -%}
-    {%- assign day = page.date | date: '%j' | plus: 0 -%}
-    {%- assign ci = day | modulo: covers.size -%}
-    {%- assign cv = covers[ci] -%}
-    {%- capture cover_src %}{{ cv.src }}?w=2000&q=70&auto=format&fit=crop{% endcapture -%}
-    {%- assign cover_author = cv.author -%}{%- assign cover_link = cv.photo_url -%}{%- assign cover_pos = cv.position -%}{%- assign cover_alt = cv.alt -%}
-  {%- endif %}
-  <header class="post-header post-cover{% if cover_src %} has-photo{% endif %}"{% if cover_src %} style="background-image:url('{{ cover_src }}');background-position:{{ cover_pos }}"{% endif %}>
-    <div class="post-cover-inner">
-      <p class="running-header"><span>커피 시장 브리핑 {{ page.date | date: "%Y" }}</span><b>아침 브리핑 #{{ series_no }}</b></p>
-      <h1 class="post-title">{{ page.title }}</h1>
-      <p class="post-meta">
-        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d" }}</time>
-        <span>읽는 시간 {{ read_min }}분</span>
-        {%- if page.concept %}<span>{% if page.field %}커피 컬럼{% else %}오늘의 기초 지식{% endif %} <b>{{ page.concept }}</b></span>{% endif %}
-        {%- if page.stage %}{% include stage-badge.html stage=page.stage %}{% endif %}
-        <button type="button" class="copy-link" data-url="{{ page.url | absolute_url }}">링크 복사</button>
-      </p>
-    </div>
-    {%- if cover_src and cover_author %}
-    <p class="cover-credit">사진 <a href="{{ cover_link }}" target="_blank" rel="noopener">{{ cover_author }}</a> / Unsplash</p>
-    {%- endif %}
+  {%- assign k = site.kinds | where: 'id', page.kind | first %}
+  <header class="post-header article-head">
+    <p class="kicker">{{ k.name }} 브리핑 · {% include topic-labels.html topics=page.topics %}</p>
+    <h1 class="post-title">{{ page.title }}</h1>
+    {%- if page.concept %}<p class="article-deck">{% if page.field %}커피 컬럼{% else %}오늘의 기초 지식{% endif %} — {{ page.concept }}</p>{% endif %}
+    <p class="post-meta">
+      <span>{{ site.title }} 제 {{ series_no }}호</span>
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y년 %-m월 %-d일" }}</time>
+      <span>읽는 시간 {{ read_min }}분</span>
+      {%- if page.stage %}{% include stage-badge.html stage=page.stage %}{% endif %}
+      <button type="button" class="copy-link" data-url="{{ page.url | absolute_url }}">링크 복사</button>
+    </p>
   </header>
 
   {%- comment -%} 섹션 바로가기: 본문 h2의 id와 글자를 그대로 쓴다 {%- endcomment -%}
@@ -65,6 +51,13 @@ layout: default
       {%- assign sid = id_parts[1] -%}
       {%- assign kind = 'news' -%}
       {%- assign html = c -%}
+      {%- assign stopic = page.topics.first | default: 'coffee' -%}
+      {%- if sid contains '경제' -%}{%- assign stopic = 'economy' -%}
+      {%- elsif sid contains '기술' or sid contains '-ai' or sid == 'ai' or sid contains '클라우드' or sid contains '방산' -%}{%- assign stopic = 'tech' -%}
+      {%- elsif sid contains '커피' or sid contains '동향' -%}{%- assign stopic = 'coffee' -%}
+      {%- elsif sid == 'dj' or sid contains 'dj-' -%}{%- assign stopic = 'dj' -%}
+      {%- elsif sid contains '오늘의' or sid contains '지표' or sid contains '업데이트' or sid contains '이벤트' -%}{%- assign stopic = 'all' -%}
+      {%- endif -%}
       {%- if sid contains '오늘의-한-줄' -%}
         {%- assign kind = 'summary' -%}
       {%- elsif sid contains '커피-컬럼' -%}
@@ -81,7 +74,7 @@ layout: default
       {%- elsif sid contains '이달의-국내-커피-이벤트' or sid contains '다가오는-일정' -%}
         {%- assign kind = 'schedule' -%}
       {%- endif %}
-    <section class="sec sec-{{ kind }}" aria-labelledby="{{ sid }}">
+    <section class="sec sec-{{ kind }} t-{{ stopic }}" aria-labelledby="{{ sid }}">
       {%- if kind == 'basics' -%}
         {%- assign hb = html | split: '</h2>' %}
       <div class="basics-left">
@@ -112,9 +105,9 @@ layout: default
   </footer>
 
   {%- if page.previous or page.next %}
-  <nav class="post-nav" aria-label="이전·다음 브리핑">
-    {%- if page.previous %}<a class="post-nav-prev" href="{{ page.previous.url | relative_url }}"><span>이전 브리핑</span>{{ page.previous.title }}</a>{% endif -%}
-    {%- if page.next %}<a class="post-nav-next" href="{{ page.next.url | relative_url }}"><span>다음 브리핑</span>{{ page.next.title }}</a>{% endif -%}
+  <nav class="post-nav" aria-label="이전·다음 호">
+    {%- if page.previous %}<a class="post-nav-prev" href="{{ page.previous.url | relative_url }}"><span>이전 호</span>{{ page.previous.title }}</a>{% endif -%}
+    {%- if page.next %}<a class="post-nav-next" href="{{ page.next.url | relative_url }}"><span>다음 호</span>{{ page.next.title }}</a>{% endif -%}
   </nav>
   {%- endif %}
 </article>
