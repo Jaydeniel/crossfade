@@ -1,0 +1,9 @@
+---
+layout: null
+sitemap: false
+---
+{%- comment -%} 모바일 메뉴 검색용 색인: 제목·키워드·주제·날짜만 {%- endcomment -%}
+[{%- for post in site.posts -%}
+{%- assign tnames = '' | split: '' -%}{%- for id in post.topics -%}{%- for t in site.topics -%}{%- if t.id == id -%}{%- assign tnames = tnames | push: t.name -%}{%- endif -%}{%- for c in t.children -%}{%- if c.id == id -%}{%- assign tnames = tnames | push: c.name -%}{%- endif -%}{%- endfor -%}{%- endfor -%}{%- endfor -%}
+{"t":{{ post.title | jsonify }},"u":{{ post.url | relative_url | jsonify }},"d":{{ post.date | date: "%Y.%m.%d" | jsonify }},"k":{{ post.tags | join: ' ' | jsonify }},"p":{{ tnames | join: ' · ' | jsonify }}}{% unless forloop.last %},{% endunless %}
+{%- endfor -%}]
