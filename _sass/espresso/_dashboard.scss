@@ -1,0 +1,49 @@
+// 홈 "커피 시장 지표": 카드 형태 (본인 요청, 결정 0023)
+// Annual Report는 KPI 카드 그리드를 금지하지만 본인 요청으로 카드를 쓴다. 대신 규칙의 정신은 지킨다:
+// 그림자·둥근 모서리·색면 없음, 1px rule 테두리, 큰 숫자는 serif, 증감은 evergreen과 부호.
+.dash { margin: 0 0 var(--space-12); }
+.dash-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); padding-bottom: var(--space-2); border-bottom: var(--rule-strong); }
+.dash-head h2 { font-size: 22px; }
+.dash-updated { margin: 0; font-size: var(--fs-note); color: var(--muted); }
+
+.dash-group { margin-top: var(--space-6); }
+.dash-group-head { display: flex; align-items: baseline; gap: var(--space-3); margin-bottom: var(--space-3); }
+.dash-group-head h3 { font-family: var(--font-sans); font-size: var(--fs-label); font-weight: 600; color: var(--evergreen); }
+.dash-group-head .note { margin: 0; }
+
+.dash-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: var(--rule-hairline); border-left: var(--rule-hairline); }
+.dash-card {
+  display: flex; flex-direction: column; min-width: 0;
+  padding: var(--space-4); border-right: var(--rule-hairline); border-bottom: var(--rule-hairline); background: var(--surface);
+}
+.dash-card h4 { font-family: var(--font-sans); font-size: var(--fs-label); font-weight: 600; color: var(--ink); line-height: 1.35; }
+.dash-market { margin: 2px 0 0; font-size: var(--fs-note); color: var(--muted); line-height: 1.4; }
+.dash-value { margin: var(--space-3) 0 var(--space-1); display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; }
+.dash-value .num { font-family: var(--font-serif); font-size: 30px; line-height: 1.1; color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.dash-value .unit { font-size: var(--fs-note); color: var(--muted); }
+.dash-chg { margin: 0; display: flex; flex-wrap: wrap; gap: 0 var(--space-2); font-size: var(--fs-note); color: var(--muted); font-variant-numeric: tabular-nums; }
+.dash-chg .main { color: var(--evergreen); font-weight: 600; font-size: var(--fs-label); }
+.dash-extra { margin: var(--space-1) 0 0; font-size: var(--fs-note); color: var(--text); line-height: 1.45; }
+.dash-spark { display: flex; align-items: flex-end; gap: 6px; height: 28px; margin: var(--space-3) 0 var(--space-2); }
+.dash-spark i { display: block; width: 10px; background: var(--mint); }
+.dash-spark i:last-child { background: var(--evergreen); }
+.dash-spark.is-empty { display: none; }
+.dash-card footer { margin-top: auto; padding-top: var(--space-2); display: flex; flex-wrap: wrap; gap: 2px var(--space-2); font-size: 11px; color: var(--muted); line-height: 1.4; }
+.dash-card footer a { color: var(--muted); }
+.dash-card footer a:hover { color: var(--evergreen); }
+.dash-cnote { flex-basis: 100%; }
+.dash-stale { color: var(--ink); font-weight: 600; }
+.dash-note { margin: var(--space-3) 0 0; font-size: var(--fs-note); color: var(--muted); }
+
+// 카드 수에 맞춘 열 (결정 0030): 거시 2개는 2열, 원두 5종은 넓은 화면에서 한 줄
+.dash-cards.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.dash-cards.cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.dash-cards.cols-5 .dash-value .num { font-size: 26px; }
+// 원두 종류 표시: 카드 이름 위 작은 evergreen 글자
+.dash-cat { margin: 0 0 2px; font-size: 11px; font-weight: 600; color: var(--evergreen); letter-spacing: 0.02em; }
+@media (max-width: 960px) { .dash-cards.cols-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .dash-cards, .dash-cards.cols-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 420px) {
+  .dash-card { padding: var(--space-3); }
+  .dash-value .num { font-size: 24px; }
+}

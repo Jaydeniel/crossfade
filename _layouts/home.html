@@ -1,0 +1,39 @@
+---
+layout: default
+---
+{%- assign year = site.time | date: '%Y' -%}
+<section class="cover">
+  <div class="cover-text">
+    <p class="cover-co">{{ site.title }}</p>
+    <h1 class="cover-title">커피 · 경제 · 기술 {{ year }}</h1>
+    <div class="cover-stand">{{ content }}</div>
+    <div class="keyline" aria-hidden="true"></div>
+  </div>
+  <p class="giant-year" aria-hidden="true">{{ year }}</p>
+</section>
+
+{%- assign tick = site.data.metrics.market.icip -%}
+{%- if tick %}
+<p class="home-market-link"><a href="{{ '/market/' | relative_url }}"><span>시장 지표</span> I-CIP {{ tick.value }} 센트/파운드 · {{ tick.date }} · 수급·교역·국내 산업 지표 보기 →</a></p>
+{%- endif %}
+
+<nav class="topic-strip" aria-label="주제">
+  {%- for t in site.topics %}
+  {%- assign n = site.posts | where: 'topic', t.id | size %}
+  <a href="{{ '/' | append: t.id | append: '/' | relative_url }}"><b>{{ t.name }}</b> <span class="note">{{ n }}편</span></a>
+  {%- endfor %}
+</nav>
+
+<section aria-labelledby="list-title">
+  <div class="post-list-head">
+    <h2 id="list-title">최근 글</h2>
+    <p class="note">{{ site.posts.size }}편</p>
+  </div>
+  <div class="post-list">
+    {%- for post in site.posts limit: 30 -%}
+    {% include post-row.html post=post show_topic=true %}
+    {%- else -%}
+    <p class="empty">아직 올라온 글이 없습니다.</p>
+    {%- endfor -%}
+  </div>
+</section>

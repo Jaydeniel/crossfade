@@ -1,0 +1,13 @@
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    <nav class="site-nav" aria-label="사이트">
+      {%- for t in site.topics %}
+      {%- assign turl = '/' | append: t.id | append: '/' %}
+      <a href="{{ turl | relative_url }}"{% if page.url == turl or page.topic == t.id and page.layout == 'post' %} aria-current="page"{% endif %}>{{ t.name }}</a>
+      {%- endfor %}
+      <a href="{{ '/market/' | relative_url }}"{% if page.url == '/market/' %} aria-current="page"{% endif %}>시장 지표</a>
+      <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>소개</a>
+    </nav>
+  </div>
+</header>

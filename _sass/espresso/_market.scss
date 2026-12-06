@@ -1,0 +1,59 @@
+// 홈 시장 개요 (결정 0031). 구성은 ICO 개요 페이지를 따르되 표현은 Annual Report 그대로: 흰 바탕, 선과 숫자, 강조색 evergreen 하나, 그림자·둥근 모서리 없음.
+.m-wrap { max-width: none; margin: 0; padding: 0; }
+
+.m-tabs { position: sticky; top: 57px; z-index: 4; margin: calc(-1 * var(--space-12)) 0 var(--space-12); background: var(--surface); border-bottom: var(--rule-hairline); }
+.m-tabs-inner { display: flex; gap: var(--space-4); overflow-x: auto; scrollbar-width: none; }
+.m-tabs-inner::-webkit-scrollbar { display: none; }
+.m-tabs a { flex: none; padding: var(--space-3) 0; border-bottom: 3px solid transparent; margin-bottom: -1px; font-size: var(--fs-label); color: var(--muted); text-decoration: none; white-space: nowrap; }
+.m-tabs a:hover { color: var(--ink); }
+.m-tabs a.is-active { color: var(--evergreen); font-weight: 600; border-bottom-color: var(--evergreen); }
+
+.m-tabs.is-page { margin-top: 0; }
+.m-section { margin: 0 0 var(--space-12); scroll-margin-top: 120px; }
+.m-section > .m-wrap > h2 { font-size: var(--fs-section); padding-bottom: var(--space-2); border-bottom: var(--rule-strong); }
+.m-lede { margin: var(--space-3) 0 var(--space-6); color: var(--text); }
+
+.m-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: var(--space-6); border-top: var(--rule-hairline); border-left: var(--rule-hairline); }
+.m-kpis.n-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.m-kpis.n-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.m-kpi { min-width: 0; padding: var(--space-4); border-right: var(--rule-hairline); border-bottom: var(--rule-hairline); }
+.m-kpi h3 { font-family: var(--font-sans); font-size: var(--fs-label); font-weight: 600; color: var(--ink); line-height: 1.35; }
+.m-kpi-value { margin: var(--space-3) 0 var(--space-1); font-family: var(--font-serif); font-size: 30px; line-height: 1.1; color: var(--ink); font-variant-numeric: tabular-nums; }
+.m-kpi-sub { margin: 0; font-size: var(--fs-note); line-height: 1.45; color: var(--muted); }
+
+.m-grid { display: grid; gap: var(--space-6); margin-bottom: var(--space-6); grid-template-columns: minmax(0, 1fr); }
+.m-grid:last-child { margin-bottom: 0; }
+.m-grid.g-2-1 { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.m-grid.g-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.m-panel { min-width: 0; padding-top: var(--space-3); border-top: var(--rule-hairline); }
+.m-panel h3 { font-family: var(--font-sans); font-size: var(--fs-body); font-weight: 600; color: var(--ink); }
+.m-panel-sub { margin: 2px 0 var(--space-3); font-size: var(--fs-note); color: var(--muted); }
+.m-chart { position: relative; height: 280px; }
+.m-panel.tall .m-chart { height: 340px; }
+
+.m-table-scroll { overflow-x: auto; }
+.m-table { width: 100%; border-collapse: collapse; font-size: var(--fs-table); font-variant-numeric: tabular-nums; }
+.m-table thead th { font-weight: 600; color: var(--ink); border-bottom: var(--rule-strong); }
+.m-table th, .m-table td { padding: var(--space-2); border-bottom: var(--rule-hairline); text-align: right; white-space: nowrap; }
+.m-table th:first-child { text-align: left; padding-left: 0; font-weight: 600; color: var(--ink); }
+.m-table td[class^="t-"] { color: var(--evergreen); }
+.m-table-note { margin: var(--space-2) 0 0; font-size: var(--fs-note); color: var(--muted); }
+
+.m-source { margin: 0 0 var(--space-12); font-size: var(--fs-note); color: var(--muted); }
+.m-source a { color: var(--muted); }
+
+.m-section.dash { margin-bottom: var(--space-6); }
+.m-section.dash .dash-group { margin-top: 0; }
+
+@media (max-width: 600px) {
+  .m-kpis, .m-kpis.n-5, .m-kpis.n-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .m-grid.g-2-1, .m-grid.g-2 { grid-template-columns: minmax(0, 1fr); }
+  .m-kpi-value { font-size: 24px; }
+  .m-chart { height: 250px; }
+}
+
+// 홈: 표지 아래 시장 지표 페이지로 가는 한 줄 (결정 0033)
+.home-market-link { margin: calc(-1 * var(--space-6)) 0 var(--space-12); padding: var(--space-3) 0; border-top: var(--rule-hairline); border-bottom: var(--rule-hairline); font-size: var(--fs-label); }
+.home-market-link a { color: var(--text); text-decoration: none; font-variant-numeric: tabular-nums; }
+.home-market-link a:hover { color: var(--evergreen); }
+.home-market-link span { color: var(--evergreen); font-weight: 600; margin-right: var(--space-2); }

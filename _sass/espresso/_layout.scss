@@ -1,0 +1,28 @@
+// 틀: 여백, 머리글, 바닥글 (PageFurniture)
+.wrap { max-width: var(--width-content); margin: 0 auto; padding: 0 var(--space-6); }
+.site-main { padding: var(--space-12) 0 var(--page-margin); min-height: 60vh; }
+
+.site-header { background: var(--surface); border-bottom: var(--rule-hairline); position: sticky; top: 0; z-index: 5; }
+.header-inner { display: flex; align-items: center; justify-content: space-between; height: 56px; }
+.brand { text-decoration: none; color: var(--evergreen); font-weight: 600; font-size: 15px; }
+.brand:hover { color: var(--ink); }
+.site-nav { display: flex; gap: var(--space-6); }
+.site-nav a { color: var(--muted); text-decoration: none; font-size: var(--fs-label); }
+.site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--ink); }
+
+.site-footer { border-top: var(--rule-hairline); padding: var(--space-8) 0 var(--space-12); font-size: var(--fs-note); color: var(--muted); }
+.site-footer p { margin: 0 0 var(--space-1); }
+.footer-brand { color: var(--evergreen); font-weight: 600; font-size: var(--fs-label); }
+.footer-meta a { color: var(--muted); }
+
+// 러닝 헤더: "커피 시장 브리핑 [연도]"(muted) + 섹션명(evergreen 600)
+.running-header { display: flex; gap: var(--space-2); margin: 0 0 var(--space-4); font-size: var(--fs-running); line-height: 1; color: var(--muted); }
+.running-header b { color: var(--evergreen); font-weight: 600; }
+
+.page-header { margin-bottom: var(--space-8); }
+.page-title { font-size: var(--fs-headline); }
+
+@media (max-width: 600px) {
+  .wrap { padding: 0 var(--space-4); }
+  .site-main { padding-top: var(--space-8); }
+}

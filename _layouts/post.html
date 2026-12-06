@@ -1,0 +1,121 @@
+---
+layout: default
+---
+{%- comment -%}
+  글 틀 (DESIGN.md). 초안 형식(blog-draft 스킬)은 그대로 두고 블로그 쪽에서만 꾸민다.
+  - 본문을 <h2> 단위로 잘라 섹션 종류를 고른다: 오늘의-한-줄 → summary, 커피-컬럼 → basics(### 주제마다 컬럼), 이달의-국내-커피-이벤트 → schedule, 그 밖 → news
+  - 이전 글의 커피-지식-*, 오늘의-기초-지식-*, 다가오는-일정도 같은 종류로 본다
+  - <hr /> 뒤는 글 끝 노트
+  - 벤치마킹 1단계(브런치·티스토리): 브런치식 커버 사진, 연재 번호, 읽는 시간, 섹션 바로가기, 키워드, 링크 복사
+{%- endcomment -%}
+{%- assign body_parts = content | split: '<hr />' -%}
+{%- assign chunks = body_parts[0] | split: '<h2 ' -%}
+{%- assign series_no = 0 -%}
+{%- for p in site.posts -%}{%- if p.url == page.url -%}{%- assign series_no = site.posts.size | minus: forloop.index0 -%}{%- endif -%}{%- endfor -%}
+{%- assign char_count = content | strip_html | strip_newlines | size -%}
+{%- assign read_min = char_count | divided_by: 500 | plus: 1 -%}
+<article class="post">
+  {%- comment -%} 브런치식 커버: 화면 폭을 채운 사진 위에 제목·정보. 사진은 front matter cover 우선, 없으면 _data/covers.yml에서 날짜로 돌려 쓴다 {%- endcomment -%}
+  {%- assign covers = site.data.covers -%}
+  {%- if page.cover -%}
+    {%- assign cover_src = page.cover -%}{%- assign cover_author = page.cover_credit -%}{%- assign cover_link = page.cover_credit_url -%}{%- assign cover_pos = page.cover_position | default: 'center' -%}{%- assign cover_alt = page.cover_alt | default: '' -%}
+  {%- elsif covers and covers.size > 0 -%}
+    {%- assign day = page.date | date: '%j' | plus: 0 -%}
+    {%- assign ci = day | modulo: covers.size -%}
+    {%- assign cv = covers[ci] -%}
+    {%- capture cover_src %}{{ cv.src }}?w=2000&q=70&auto=format&fit=crop{% endcapture -%}
+    {%- assign cover_author = cv.author -%}{%- assign cover_link = cv.photo_url -%}{%- assign cover_pos = cv.position -%}{%- assign cover_alt = cv.alt -%}
+  {%- endif %}
+  <header class="post-header post-cover{% if cover_src %} has-photo{% endif %}"{% if cover_src %} style="background-image:url('{{ cover_src }}');background-position:{{ cover_pos }}"{% endif %}>
+    <div class="post-cover-inner">
+      <p class="running-header"><span>커피 시장 브리핑 {{ page.date | date: "%Y" }}</span><b>아침 브리핑 #{{ series_no }}</b></p>
+      <h1 class="post-title">{{ page.title }}</h1>
+      <p class="post-meta">
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d" }}</time>
+        <span>읽는 시간 {{ read_min }}분</span>
+        {%- if page.concept %}<span>{% if page.field %}커피 컬럼{% else %}오늘의 기초 지식{% endif %} <b>{{ page.concept }}</b></span>{% endif %}
+        {%- if page.stage %}{% include stage-badge.html stage=page.stage %}{% endif %}
+        <button type="button" class="copy-link" data-url="{{ page.url | absolute_url }}">링크 복사</button>
+      </p>
+    </div>
+    {%- if cover_src and cover_author %}
+    <p class="cover-credit">사진 <a href="{{ cover_link }}" target="_blank" rel="noopener">{{ cover_author }}</a> / Unsplash</p>
+    {%- endif %}
+  </header>
+
+  {%- comment -%} 섹션 바로가기: 본문 h2의 id와 글자를 그대로 쓴다 {%- endcomment -%}
+  {%- if chunks.size > 2 %}
+  <nav class="post-toc" aria-label="이 글의 섹션">
+    <p class="toc-label">이 글에서</p>
+    <ol>
+      {%- for c in chunks offset:1 -%}
+        {%- assign id_parts = c | split: '"' -%}
+        {%- assign text = c | split: '>' | slice: 1 | first | split: '</h2' | first -%}
+        {%- assign text = text | replace: '오늘의 기초 지식: ', '기초 지식 · ' | replace: '커피 지식: ', '커피 지식 · ' -%}
+        <li><a href="#{{ id_parts[1] }}">{{ text }}</a></li>
+      {%- endfor -%}
+    </ol>
+  </nav>
+  {%- endif %}
+
+  <div class="prose post-body">
+    <div class="post-intro">{{ chunks[0] }}</div>
+    {%- for c in chunks offset:1 -%}
+      {%- assign id_parts = c | split: '"' -%}
+      {%- assign sid = id_parts[1] -%}
+      {%- assign kind = 'news' -%}
+      {%- assign html = c -%}
+      {%- if sid contains '오늘의-한-줄' -%}
+        {%- assign kind = 'summary' -%}
+      {%- elsif sid contains '커피-컬럼' -%}
+        {%- assign kind = 'basics' -%}
+        {%- assign kicker = '' -%}
+      {%- elsif sid contains '커피-지식' -%}
+        {%- assign kind = 'basics' -%}
+        {%- assign kicker = '커피 지식' -%}
+        {%- assign html = c | replace_first: '>커피 지식: ', '>' -%}
+      {%- elsif sid contains '오늘의-기초-지식' -%}
+        {%- assign kind = 'basics' -%}
+        {%- assign kicker = '오늘의 기초 지식' -%}
+        {%- assign html = c | replace_first: '>오늘의 기초 지식: ', '>' -%}
+      {%- elsif sid contains '이달의-국내-커피-이벤트' or sid contains '다가오는-일정' -%}
+        {%- assign kind = 'schedule' -%}
+      {%- endif %}
+    <section class="sec sec-{{ kind }}" aria-labelledby="{{ sid }}">
+      {%- if kind == 'basics' -%}
+        {%- assign hb = html | split: '</h2>' %}
+      <div class="basics-left">
+        <p class="basics-kicker">{% if kicker != "" %}<span>{{ kicker }}</span>{% endif %}{% if page.field %}<span class="field-tag">{{ page.field }}</span>{% endif %}{% include stage-badge.html stage=page.stage %}</p>
+        <h2 {{ hb[0] }}</h2>
+      </div>
+      <div class="basics-body">{% for part in hb offset:1 %}{{ part }}{% unless forloop.last %}</h2>{% endunless %}{% endfor %}</div>
+      {%- else %}
+      <h2 {{ html }}
+      {%- endif %}
+    </section>
+    {%- endfor %}
+    {%- if body_parts.size > 1 %}
+    <div class="post-disclaimer">{% for p in body_parts offset:1 %}{{ p }}{% endfor %}</div>
+    {%- endif %}
+  </div>
+
+  <footer class="post-end">
+    {%- if page.tags.size > 0 %}
+    <div class="post-keywords">
+      <p class="label">키워드</p>
+      <ul>
+        {%- for t in page.tags %}<li><a href="{{ '/keywords/' | relative_url }}#{{ t | slugify: 'raw' }}">{{ t }}</a></li>{% endfor -%}
+      </ul>
+    </div>
+    {%- endif %}
+    <p class="post-share"><button type="button" class="copy-link" data-url="{{ page.url | absolute_url }}">링크 복사</button></p>
+  </footer>
+
+  {%- if page.previous or page.next %}
+  <nav class="post-nav" aria-label="이전·다음 브리핑">
+    {%- if page.previous %}<a class="post-nav-prev" href="{{ page.previous.url | relative_url }}"><span>이전 브리핑</span>{{ page.previous.title }}</a>{% endif -%}
+    {%- if page.next %}<a class="post-nav-next" href="{{ page.next.url | relative_url }}"><span>다음 브리핑</span>{{ page.next.title }}</a>{% endif -%}
+  </nav>
+  {%- endif %}
+</article>
+<script src="{{ '/assets/js/post.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

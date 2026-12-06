@@ -1,0 +1,116 @@
+// 벤치마킹 1단계 (브런치·티스토리 → Annual Report 규칙으로)
+
+// 글 머리: 브런치식 커버 — 화면 폭을 채운 사진 위에 러닝 헤더·제목·정보를 흰 글자로 (본인 요청, 결정 0022 갱신)
+// 사진 위 글자는 아래로 갈수록 짙어지는 ink 색 막으로 읽히게 한다(글자 자리 막 0.82~0.9). Annual Report의 그라디언트 금지에 대한 유일한 예외. 사진이 없으면 흰 바탕 기본 머리.
+.post-cover {
+  position: relative; overflow: hidden;
+  width: 100vw; margin-left: calc(50% - 50vw); margin-top: calc(-1 * var(--space-12));
+  margin-bottom: 0; padding: 0; border-bottom: 0;
+  background-color: var(--ink); background-size: cover; background-repeat: no-repeat;
+  // 옛 Sass(GitHub Pages)가 min()을 계산하려 해서 unquote로 감싼다
+  min-height: unquote("min(78vh, 680px)"); display: flex; align-items: flex-end;
+}
+.post-cover::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(14, 42, 34, 0.9) 0%, rgba(14, 42, 34, 0.82) 38%, rgba(14, 42, 34, 0.45) 72%, rgba(14, 42, 34, 0.3) 100%); }
+.post-cover-inner { position: relative; z-index: 1; width: 100%; max-width: var(--width-content); margin: 0 auto; padding: var(--space-12) var(--space-6) var(--space-12); }
+.post-cover .running-header { color: rgba(255, 255, 255, 0.82); }
+.post-cover .running-header b { color: #ffffff; }
+.post-cover .post-title { color: #ffffff; font-size: unquote("clamp(30px, 2.4vw + 18px, 46px)"); line-height: 1.2; }
+.post-cover .post-meta { color: rgba(255, 255, 255, 0.86); }
+.post-cover .post-meta time, .post-cover .post-meta b, .post-cover .stage { color: #ffffff; }
+.post-cover .copy-link { color: rgba(255, 255, 255, 0.86); text-decoration-color: rgba(255, 255, 255, 0.5); }
+.post-cover .copy-link:hover, .post-cover .copy-link.copied { color: #ffffff; text-decoration-color: #ffffff; }
+.cover-credit { position: absolute; right: var(--space-4); bottom: var(--space-3); z-index: 1; margin: 0; font-size: 11px; color: rgba(255, 255, 255, 0.7); }
+.cover-credit a { color: rgba(255, 255, 255, 0.85); text-decoration-color: rgba(255, 255, 255, 0.4); }
+.post-cover:not(.has-photo) { background: var(--surface); min-height: 0; width: auto; margin-left: 0; border-bottom: var(--rule-hairline); }
+.post-cover:not(.has-photo)::before { display: none; }
+.post-cover:not(.has-photo) .post-cover-inner { padding: 0 0 var(--space-6); }
+.post-cover + .post-toc, .post-cover + .prose { margin-top: var(--space-8); }
+
+@media (max-width: 600px) {
+  .post-cover { min-height: 72vh; margin-top: calc(-1 * var(--space-8)); }
+  .post-cover-inner { padding: var(--space-8) var(--space-4) var(--space-12); }
+  .cover-credit { right: var(--space-3); bottom: var(--space-2); }
+}
+
+// 링크 복사: 글자 버튼 (아이콘 없음)
+.copy-link {
+  appearance: none; background: none; border: 0; padding: 0; cursor: pointer;
+  font: inherit; font-size: var(--fs-label); color: var(--muted);
+  text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px;
+}
+.copy-link:hover { color: var(--evergreen); text-decoration-color: var(--evergreen); }
+.copy-link.copied { color: var(--evergreen); text-decoration: none; font-weight: 600; }
+
+// 섹션 바로가기: 머리 아래 한 줄 목차. 넓은 화면에서는 왼쪽 여백에 고정하고 지금 읽는 섹션을 evergreen으로
+.post-toc { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-4); padding: var(--space-3) 0; border-bottom: var(--rule-hairline); margin-bottom: var(--space-8); }
+.toc-label { margin: 0; font-size: var(--fs-note); font-weight: 600; color: var(--evergreen); }
+.post-toc ol { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); padding: 0; margin: 0; }
+.post-toc a { font-size: var(--fs-label); color: var(--muted); text-decoration: none; }
+.post-toc a:hover, .post-toc a.is-current { color: var(--evergreen); }
+.post-toc a.is-current { font-weight: 600; }
+.post-body .sec > h2, .post-body .basics-left h2 { scroll-margin-top: 72px; }
+
+@media (min-width: 1240px) {
+  .post-toc {
+    position: fixed; top: 96px; left: calc(50% - (var(--width-content) / 2) - 200px); width: 168px;
+    display: block; border: 0; border-top: var(--rule-strong); padding: var(--space-3) 0 0; margin: 0;
+    opacity: 0; pointer-events: none; transition: opacity .2s;
+  }
+  .post-toc.is-visible { opacity: 1; pointer-events: auto; }
+  .post-toc ol { display: block; margin-top: var(--space-2); }
+  .post-toc li { padding: var(--space-1) 0; border-bottom: var(--rule-hairline); }
+  .post-toc a { display: block; line-height: 1.4; }
+}
+
+// 글 끝: 키워드 (브런치 키워드·티스토리 태그) + 링크 복사
+.post-end { margin-top: var(--space-8); padding-top: var(--space-4); border-top: var(--rule-hairline); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-4); }
+.post-keywords { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-3); }
+.post-keywords .label { margin: 0; font-size: var(--fs-note); font-weight: 600; color: var(--evergreen); }
+.post-keywords ul { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); padding: 0; margin: 0; }
+.post-keywords a { font-size: var(--fs-label); color: var(--ink); }
+.post-share { margin: 0; }
+
+// 키워드 모아 보기 페이지
+.keyword-index { margin-top: var(--space-6); }
+.keyword-group { padding: var(--space-4) 0; border-top: var(--rule-hairline); scroll-margin-top: 72px; }
+.keyword-group:target h2 { color: var(--evergreen); }
+.keyword-group h2 { font-size: 22px; }
+.keyword-group h2 .note { font-family: var(--font-sans); margin-left: var(--space-2); }
+.keyword-group ul { list-style: none; padding: 0; margin: var(--space-2) 0 0; }
+.keyword-group li { display: flex; gap: var(--space-4); padding: var(--space-1) 0; }
+.keyword-group li time { flex: none; }
+
+// 좁은 화면 떠 있는 목차 버튼과 아래에서 올라오는 목록 (티스토리 모바일 스킨 방식, 본인 요청)
+// Annual Report 규칙: 그림자·둥근 모서리 없이 ink 테두리 선으로만 띄운다
+.toc-fab {
+  position: fixed; right: var(--space-4); bottom: calc(var(--space-4) + env(safe-area-inset-bottom, 0px)); z-index: 20;
+  appearance: none; cursor: pointer; font: inherit; font-size: var(--fs-label); font-weight: 600;
+  color: var(--ink); background: var(--surface); border: 1px solid var(--ink); padding: var(--space-2) var(--space-4);
+  opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity .2s, transform .2s;
+}
+.toc-fab.is-visible { opacity: 1; pointer-events: auto; transform: none; }
+.toc-fab:hover, .toc-fab[aria-expanded="true"] { background: var(--ink); color: var(--surface); }
+
+.toc-sheet { position: fixed; inset: 0; z-index: 30; }
+.toc-sheet[hidden] { display: none; }
+.toc-sheet-backdrop { position: absolute; inset: 0; background: rgba(14, 42, 34, 0.4); }
+.toc-sheet-panel {
+  position: absolute; left: 0; right: 0; bottom: 0; max-height: 70vh; overflow-y: auto;
+  background: var(--surface); border-top: var(--rule-strong);
+  padding: var(--space-4) var(--space-4) calc(var(--space-6) + env(safe-area-inset-bottom, 0px));
+}
+.toc-sheet-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: var(--space-3); border-bottom: var(--rule-hairline); }
+.toc-sheet-head p { margin: 0; font-size: var(--fs-note); font-weight: 600; color: var(--evergreen); }
+.toc-sheet-close { appearance: none; background: none; border: 0; padding: var(--space-1) 0; cursor: pointer; font: inherit; font-size: var(--fs-label); color: var(--muted); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
+.toc-sheet ol { list-style: none; margin: 0; padding: 0; }
+.toc-sheet li { border-bottom: var(--rule-hairline); }
+.toc-sheet a { display: block; padding: var(--space-3) 0; font-size: var(--fs-body); color: var(--ink); text-decoration: none; }
+.toc-sheet a.is-current { color: var(--evergreen); font-weight: 600; }
+html.sheet-open { overflow: hidden; }
+
+@media (min-width: 1240px) {
+  .toc-fab, .toc-sheet { display: none !important; }
+}
+
+// 기초 지식은 제목 위 표시(오늘의 기초 지식 · 단계)까지 보이게 이동 위치를 더 내린다
+.post-body .basics-left h2 { scroll-margin-top: 120px; }

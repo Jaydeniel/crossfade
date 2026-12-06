@@ -1,0 +1,43 @@
+# Crossfade — 자체 디자인 시스템(DESIGN.md, Annual Report 적용판). GitHub Pages가 Jekyll로 빌드한다. 외부 테마 없음.
+title: Crossfade
+description: 커피·경제·기술 소식을 매일 아침 한 세트로 섞어 정리합니다.
+lang: ko
+locale: ko_KR
+timezone: Asia/Seoul
+url: https://jaydeniel.github.io
+baseurl: /crossfade
+permalink: /:year/:month/:day/:title/
+markdown: kramdown
+kramdown:
+  input: GFM
+  auto_ids: true
+sass:
+  style: compressed
+# 주제 분류. 글의 front matter `topic`이 정한다. 기존 커피 글은 기본값으로 coffee.
+topics:
+  - id: coffee
+    name: 커피
+    desc: 국내외 커피 산업 동향과 이슈, 커피 컬럼, 이달의 국내 커피 이벤트
+  - id: economy
+    name: 경제
+    desc: 환율·금리·원자재·증시 등 경제 지표와 국내외 경제 뉴스
+  - id: tech
+    name: 기술
+    desc: 피지컬 AI, AI 데이터센터 등 기술 동향
+  - id: weekly
+    name: 주간
+    desc: 한 주의 소식을 묶어 읽는 주간 요약과 인사이트
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      topic: coffee
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+exclude:
+  - README.md
+  - DESIGN.md
+  - Gemfile
+  - Gemfile.lock
