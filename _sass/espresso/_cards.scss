@@ -284,7 +284,8 @@ body.layout-post .site-main { padding: 32px 0 64px; }
 .related .card-link:hover .card-title { color: #5f5e5e; }
 
 @media (max-width: 767px) {
-  body.layout-post .wrap { padding: 0 16px; }
+  // 머리글은 제외: 닫힌 머리글 위아래 여백(아래 .site-header .header-inner)을 상세 페이지에서도 유지
+  body.layout-post .wrap:not(.header-inner) { padding: 0 16px; }
   .article-title { font-size: 36px; line-height: 40px; letter-spacing: -0.025em; }
   .article-hero { margin: 40px 0; }
   .pcover-hero { aspect-ratio: 16 / 9; border-radius: var(--radius); }
