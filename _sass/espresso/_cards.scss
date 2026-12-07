@@ -137,7 +137,7 @@ a:hover { color: var(--ink); text-decoration-color: var(--ink); }
 .tip-label { color: var(--ink); }
 .src, .src a { color: var(--muted); }
 
-// 커피 컬럼: 한 단
+// 커피 칼럼: 한 단
 .sec-basics { display: block; border: 0 !important; padding-top: 0 !important; }
 .basics-left::before { content: none; }
 .basics-kicker { flex-direction: row; gap: var(--space-2); font-size: 13px; color: var(--muted); }
@@ -258,7 +258,7 @@ body.layout-post .site-main { padding: 32px 0 64px; }
 .tip-label { font-size: 12px; font-weight: 400; color: var(--muted); }
 .src { font-size: 12px; }
 
-// 커피 컬럼·일정
+// 커피 칼럼·일정
 .basics-kicker { font-size: 12px; }
 .basics-body p { font-size: 18px; }
 .sec-schedule > ul > li { padding: 12px 0; }

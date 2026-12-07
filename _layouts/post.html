@@ -3,7 +3,7 @@ layout: default
 ---
 {%- comment -%}
   글 틀 (DESIGN.md). 초안 형식(blog-draft 스킬)은 그대로 두고 블로그 쪽에서만 꾸민다.
-  - 본문을 <h2> 단위로 잘라 섹션 종류를 고른다: 오늘의-한-줄 → summary, 커피-컬럼 → basics(### 주제마다 컬럼), 이달의-국내-커피-이벤트 → schedule, 그 밖 → news
+  - 본문을 <h2> 단위로 잘라 섹션 종류를 고른다: 오늘의-한-줄 → summary, 커피-칼럼(옛 글은 커피-컬럼) → basics(### 주제마다 칼럼), 이달의-국내-커피-이벤트 → schedule, 그 밖 → news
   - 이전 글의 커피-지식-*, 오늘의-기초-지식-*, 다가오는-일정도 같은 종류로 본다
   - <hr /> 뒤는 글 끝 노트
   - 벤치마킹 1단계(브런치·티스토리): 브런치식 커버 사진, 연재 번호, 읽는 시간, 섹션 바로가기, 키워드, 링크 복사
@@ -75,7 +75,7 @@ layout: default
       {%- endif -%}
       {%- if sid contains '오늘의-한-줄' or sid contains '이번-주-한-줄' -%}
         {%- assign kind = 'summary' -%}
-      {%- elsif sid contains '커피-컬럼' -%}
+      {%- elsif sid contains '커피-칼럼' or sid contains '커피-컬럼' -%}
         {%- assign kind = 'basics' -%}
         {%- assign kicker = '' -%}
       {%- elsif sid contains '커피-지식' -%}
