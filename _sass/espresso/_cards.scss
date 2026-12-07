@@ -296,10 +296,12 @@ body.layout-post .site-main { padding: 32px 0 64px; }
 @media (max-width: 767px) {
   // 머리글: px-4 py-3.5, 메뉴는 햄버거 → 드로어(아래)
   .site-header .wrap, .site-footer .wrap { padding-left: 16px; padding-right: 16px; }
-  .header-inner { position: relative; padding-top: 14px; padding-bottom: 14px; }
+  // 닫힌 머리글 = 열린 메뉴 머리글(.drawer-head) 높이 69px: 위아래 16 + 버튼 36 + 선 1
+  // .wrap 의 padding: 0 16px(아래 홈·목록)이 위아래 여백을 지우지 않도록 .site-header 로 한정
+  .site-header .header-inner { position: relative; padding-top: 16px; padding-bottom: 16px; }
   .header-actions { gap: 12px; }
-  .btn-subscribe { padding: 6px 14px; }
-  .menu-btn { display: inline-flex; }
+  .btn-subscribe { padding: 8px 16px; }
+  .menu-btn { display: inline-flex; width: 36px; height: 36px; align-items: center; justify-content: center; padding: 0; }
   .site-nav { display: none; }
 
   // 홈·목록

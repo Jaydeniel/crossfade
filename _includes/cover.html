@@ -2,14 +2,14 @@
   카드·히어로 커버. include.post, include.size(card|hero).
   1) 글 front matter에 cover(이미지 주소)가 있으면 그 사진
   2) 없으면 _data/covers.yml에서 글 주제 묶음을 골라 날짜(1년 중 몇째 날)로 돌려 쓴다
-     하위 주제(ai·cloud·defense)가 있으면 그 묶음, tech만 있으면 세 묶음 합침, 주제가 둘 이상(통합 데일리)이면 전체
+     하위 주제(ai·cloud·defense)가 있으면 그 묶음(anthropic은 ai 묶음, 결정 0007), tech만 있으면 세 묶음 합침, 주제가 둘 이상(통합 데일리)이면 전체
   3) 묶음이 비면 주제색 커버
 {%- endcomment -%}
 {%- assign cp = include.post -%}
 {%- assign size = include.size | default: 'card' -%}
 {%- assign main = cp.topics.first | default: 'coffee' -%}
 {%- assign sub = '' -%}
-{%- for id in cp.topics -%}{%- if id == 'ai' or id == 'cloud' or id == 'defense' -%}{%- assign sub = id -%}{%- endif -%}{%- endfor -%}
+{%- for id in cp.topics -%}{%- if id == 'ai' or id == 'cloud' or id == 'defense' -%}{%- assign sub = id -%}{%- endif -%}{%- if id == 'anthropic' -%}{%- assign sub = 'ai' -%}{%- endif -%}{%- endfor -%}
 {%- for t in site.topics -%}{%- for c in t.children -%}{%- if c.id == main -%}{%- assign main = t.id -%}{%- endif -%}{%- endfor -%}{%- endfor -%}
 {%- assign tcount = 0 -%}
 {%- for id in cp.topics -%}{%- for t in site.topics -%}{%- if t.id == id -%}{%- assign tcount = tcount | plus: 1 -%}{%- endif -%}{%- endfor -%}{%- endfor -%}

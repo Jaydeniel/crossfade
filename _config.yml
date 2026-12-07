@@ -28,6 +28,8 @@ topics:
         name: Cloud
       - id: defense
         name: Defense
+      - id: anthropic
+        name: Anthropic
   - id: coffee
     name: Coffee
   - id: dj
