@@ -1,0 +1,12 @@
+{%- comment -%}
+  읽는 시간(분). 접혀 있는 '상세보기'(<li>상세: …</li>)는 빼고 펼쳐진 글만 센다. 결과는 read_min 에 담긴다.
+{%- endcomment -%}
+{%- assign rm_parts = include.content | split: '<li>상세:' -%}
+{%- assign rm_visible = rm_parts[0] -%}
+{%- for rp in rm_parts offset:1 -%}
+  {%- assign rm_first = rp | split: '</li>' | first -%}
+  {%- assign rm_rest = rp | remove_first: rm_first -%}
+  {%- assign rm_visible = rm_visible | append: rm_rest -%}
+{%- endfor -%}
+{%- assign rm_chars = rm_visible | strip_html | strip_newlines | size -%}
+{%- assign read_min = rm_chars | divided_by: 500 | plus: 1 -%}

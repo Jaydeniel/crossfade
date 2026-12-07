@@ -1,7 +1,24 @@
-{%- comment -%} 글 목록 (리스트형). 이름은 예전 카드 그리드에서 물려받음 {%- endcomment -%}
-<ul class="post-list" id="{{ include.id }}">
+{%- comment -%}
+  글 목록 (리스트형). 이름은 예전 카드 그리드에서 물려받음.
+  날짜가 바뀔 때마다 날짜 머리(.day-head)를 넣어 하루치 글을 한 세트로 묶는다.
+  그날 글 가운데 front matter 에 note(사람이 직접 쓴 편집 메모)가 있으면 날짜 머리 아래에 보여 준다.
+{%- endcomment -%}
+{%- assign wdays = '일,월,화,수,목,금,토' | split: ',' -%}
+{%- assign prev_day = '' -%}
+<ul class="post-list post-list-days" id="{{ include.id }}">
   {%- for post in site.posts -%}
-  {% include post-item.html post=post %}
+  {%- assign day = post.date | date: '%Y-%m-%d' -%}
+  {%- if day != prev_day -%}
+    {%- assign prev_day = day -%}
+    {%- assign wd = post.date | date: '%w' | plus: 0 -%}
+    {%- assign day_note = '' -%}
+    {%- for q in site.posts -%}{%- assign qd = q.date | date: '%Y-%m-%d' -%}{%- if qd == day and q.note and day_note == '' -%}{%- assign day_note = q.note -%}{%- endif -%}{%- endfor %}
+  <li class="day-head">
+    <h2><time datetime="{{ day }}">{{ post.date | date: '%-m월 %-d일' }} {{ wdays[wd] }}요일</time></h2>
+    {%- if day_note != '' %}<p class="day-note">{{ day_note }}</p>{% endif %}
+  </li>
+  {%- endif %}
+  {% include post-item.html post=post grouped=true %}
   {%- else -%}
   <li class="empty">아직 올라온 글이 없습니다.</li>
   {%- endfor -%}

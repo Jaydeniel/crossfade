@@ -6,8 +6,12 @@
 {%- assign k = site.kinds | where: 'id', post.kind | first -%}
 {%- assign tops = site.topics | map: 'id' -%}
 {%- assign shown_topics = '' | split: '' -%}{%- for id in post.topics -%}{%- if tops contains id -%}{%- assign shown_topics = shown_topics | push: id -%}{%- endif -%}{%- endfor -%}
-{%- assign chars = post.content | strip_html | strip_newlines | size -%}
-{%- assign mins = chars | divided_by: 500 | plus: 1 -%}
+{%- include read-min.html content=post.content -%}
+{%- assign mins = read_min -%}
+{%- comment -%} 목록에서는 제목의 "○○ 브리핑 M/D — " 머리말을 뺀다(주제·날짜는 메타와 날짜 머리에 이미 있다) {%- endcomment -%}
+{%- assign t_parts = post.title | split: ' — ' -%}
+{%- assign short_title = post.title -%}
+{%- if t_parts.size > 1 and t_parts[0] contains '브리핑' -%}{%- assign t_head = t_parts[0] | append: ' — ' -%}{%- assign short_title = post.title | remove_first: t_head -%}{%- endif -%}
 {%- assign sum_parts = post.content | split: '한 줄</h2>' -%}
 {%- if sum_parts.size > 1 -%}
   {%- assign summary = sum_parts[1] | split: '</li>' | first | split: '</p>' | first | strip_html | strip -%}
@@ -16,8 +20,8 @@
 {%- endif -%}
 <li class="post-item" data-topics="{{ post.topics | join: ' ' }}" data-kind="{{ post.kind }}" data-search="{{ post.tags | join: ' ' | escape }}">
   <a class="post-item-link" href="{{ post.url | relative_url }}">
-    <p class="post-item-meta">{% include topic-labels.html topics=shown_topics %}<span class="dot">·</span>{{ k.name }}<span class="dot">·</span><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time><span class="dot">·</span>{{ mins }}분</p>
-    <h3 class="post-item-title">{{ post.title }}</h3>
+    <p class="post-item-meta">{% include topic-labels.html topics=shown_topics %}<span class="dot">·</span>{{ k.name }}{% unless include.grouped %}<span class="dot">·</span><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>{% endunless %}<span class="dot">·</span>{{ mins }}분</p>
+    <h3 class="post-item-title">{{ short_title }}</h3>
     {%- if summary != '' %}<p class="post-item-summary">{{ summary | truncate: 120 }}</p>{% endif %}
   </a>
 </li>

@@ -12,8 +12,7 @@ layout: default
 {%- assign chunks = body_parts[0] | split: '<h2 ' -%}
 {%- assign series_no = 0 -%}
 {%- for p in site.posts -%}{%- if p.url == page.url -%}{%- assign series_no = site.posts.size | minus: forloop.index0 -%}{%- endif -%}{%- endfor -%}
-{%- assign char_count = content | strip_html | strip_newlines | size -%}
-{%- assign read_min = char_count | divided_by: 500 | plus: 1 -%}
+{%- include read-min.html content=content -%}
 <article class="post">
   {%- assign k = site.kinds | where: 'id', page.kind | first %}
   {%- assign tops = site.topics | map: 'id' -%}
@@ -39,6 +38,11 @@ layout: default
       </div>
     </div>
   </div>
+
+  {%- comment -%} 편집 메모: front matter note. 사람이 직접 쓴 한두 문장만 넣는다(자동 작업은 채우지 않는다) {%- endcomment -%}
+  {%- if page.note %}
+  <aside class="editor-note" aria-label="편집 메모"><p class="editor-note-label">편집 메모</p><p>{{ page.note }}</p></aside>
+  {%- endif %}
 
   {%- comment -%} 섹션 바로가기: 본문 h2의 id와 글자를 그대로 쓴다 {%- endcomment -%}
   {%- if chunks.size > 2 %}

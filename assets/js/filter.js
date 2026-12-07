@@ -12,6 +12,14 @@
       el.hidden = !ok; if (ok) n++;
     });
     var empty = list.querySelector('.filter-empty'); if (empty) empty.hidden = n > 0;
+    // 날짜 머리: 그날 보이는 글이 하나도 없으면 머리도 숨긴다
+    list.querySelectorAll('.day-head').forEach(function (h) {
+      var any = false;
+      for (var el = h.nextElementSibling; el && !el.classList.contains('day-head'); el = el.nextElementSibling) {
+        if (el.hasAttribute('data-topics') && !el.hidden) { any = true; break; }
+      }
+      h.hidden = !any;
+    });
     list.querySelectorAll('.event-month').forEach(function (h) {
       var ul = h.nextElementSibling, any = ul && ul.querySelector('[data-topics]:not([hidden])');
       h.hidden = ul.hidden = !any;

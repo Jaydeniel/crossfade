@@ -523,6 +523,17 @@ body { background: #fff; }
 .post-item-link:hover .post-item-title { color: var(--muted); }
 .post-item-link:focus-visible { outline: 2px solid #000; outline-offset: 4px; }
 .post-list .empty { padding: 24px 0; color: var(--muted); }
+// 날짜 머리: 하루치 글을 한 세트로 묶는다. 날짜는 머리에만 두고 줄마다 반복하지 않는다
+.post-list-days { border-top: 0; }
+.day-head { padding: 40px 0 12px; border-bottom: 1px solid var(--ink); }
+.day-head:first-child { padding-top: 0; }
+.day-head[hidden] { display: none; }
+.day-head h2 { margin: 0; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.day-note { margin: 8px 0 0; max-width: 640px; font-size: 16px; line-height: 26px; color: var(--ink); }
+// 편집 메모: 사람이 직접 쓴 한두 문장(front matter note)
+.editor-note { max-width: 640px; margin: 0 0 40px; padding-left: 16px; border-left: 2px solid var(--ink); }
+.editor-note p { margin: 0; font-size: 17px; line-height: 28px; }
+.editor-note .editor-note-label { margin-bottom: 4px; font-size: 12px; line-height: 16px; font-weight: 600; color: var(--muted); }
 .related .post-list { margin-top: 16px; }
 @media (max-width: 767px) {
   .post-item-link { padding: 20px 0; }
