@@ -1,0 +1,42 @@
+{%- comment -%}
+  경제 지표 카드 (2026-12-07). 최신 경제 글의 "지표 한눈에" 표(지표 | 값 | 전일 대비 | 기준일)를 카드로 바꾼다.
+  표 형식은 docs/writing-rules.md 8절. 출처 줄은 표 바로 아래 "출처:" 문단을 그대로 쓴다.
+{%- endcomment -%}
+{%- assign eposts = site.posts | where_exp: "p", "p.topics contains 'economy'" -%}
+{%- for p in eposts -%}
+  {%- assign parts = p.content | split: '지표 한눈에</h2>' -%}
+  {%- if parts.size < 2 %}{% continue %}{% endif -%}
+  {%- assign sec = parts[1] | split: '<h2' | first | split: '<hr' | first -%}
+  {%- assign tbody = sec | split: '<tbody>' | last | split: '</tbody>' | first -%}
+  {%- assign rows = tbody | split: '</tr>' -%}
+  {%- assign src = sec | split: '</table>' | last | split: '</p>' | first | remove: '<p>' | strip -%}
+<section class="topic-dash" data-dash="cards" aria-labelledby="dash-h">
+  <div class="dash-bar">
+    <h2 id="dash-h">Indicators</h2>
+    <p class="dash-asof"><a href="{{ p.url | relative_url }}">{{ p.date | date: "%Y.%m.%d" }} 경제 브리핑</a> 기준</p>
+    <div class="dash-nav">
+      <button type="button" class="dash-prev" aria-label="이전 지표"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button type="button" class="dash-next" aria-label="다음 지표"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+  </div>
+  <div class="dash-track" tabindex="0" aria-label="경제 지표 카드, 좌우로 넘깁니다">
+    {%- for r in rows -%}
+      {%- assign cells = r | split: '</td>' -%}
+      {%- if cells.size < 4 %}{% continue %}{% endif -%}
+      {%- assign name = cells[0] | strip_html | strip -%}
+      {%- assign val = cells[1] | strip_html | strip -%}
+      {%- assign chg = cells[2] | strip_html | strip -%}
+      {%- assign asof = cells[3] | strip_html | strip -%}
+      {%- assign c0 = chg | slice: 0 -%}
+    <article class="econ-card">
+      <h3>{{ name }}</h3>
+      <p class="econ-value">{{ val }}</p>
+      <p class="econ-chg{% if c0 == '+' %} up{% elsif c0 == '-' %} down{% endif %}">{{ chg }} <span>전일 대비</span></p>
+      <footer>기준 {{ asof | replace: '-', '.' }}</footer>
+    </article>
+    {%- endfor %}
+  </div>
+  {%- if src contains '출처' %}<p class="dash-foot">{{ src }}</p>{% endif %}
+</section>
+  {%- break -%}
+{%- endfor -%}

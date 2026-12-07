@@ -29,7 +29,8 @@
   // 서체: 원본은 DM Serif Display / DM Sans. 한글 글리프가 없어 Noto Serif KR / Pretendard로 받친다.
   --font-serif: var(--font-sans);
   --font-mast: var(--font-sans);
-  --font-sans: "Inter", "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif; // 라틴 Inter, 한글 Pretendard
+  // 2026-12-07: 한글·라틴 모두 고운돋움 하나로 (굵기는 400 하나뿐, 600은 브라우저가 굵게 그림)
+  --font-sans: "Gowun Dodum", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
 
   // 글자 크기: 원본은 인쇄 기준(본문 15px, 노트 10px). 웹 읽기에 맞춰 한 단계 키움.
   --fs-body: 17px;

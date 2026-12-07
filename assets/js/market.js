@@ -20,7 +20,7 @@
   var el = document.getElementById('market-data');
   if (!el || !window.Chart) return;
   var d = JSON.parse(el.textContent);
-  var font = '"DM Sans", "Pretendard Variable", Pretendard, sans-serif';
+  var font = getComputedStyle(document.body).fontFamily; // 본문과 같은 서체(고운돋움)
   Chart.defaults.font.family = font;
   Chart.defaults.font.size = 11;
   Chart.defaults.color = C.muted;

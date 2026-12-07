@@ -15,20 +15,21 @@ sass:
   style: compressed
 # 메뉴: 브리핑 · 업데이트 · 지표 · 이벤트 (콘텐츠 종류). 주제(topics)는 모든 메뉴에 공통으로 붙는 필터다.
 # 글 front matter: kind(daily|weekly), topics(아래 id 목록, 하위 주제는 상위 id도 함께 적는다. 예: [tech, ai]).
+# 주제 이름은 영어로 표기 (2026-12-07). 메뉴·주제 페이지 제목·주제 이름표·필터 칩 모두 이 값
 topics:
   - id: economy
-    name: 경제
+    name: Economy
   - id: tech
-    name: 기술
+    name: Technology
     children:
       - id: ai
         name: AI
       - id: cloud
-        name: 클라우드
+        name: Cloud
       - id: defense
-        name: 방산
+        name: Defense
   - id: coffee
-    name: 커피
+    name: Coffee
   - id: dj
     name: DJ
 kinds:

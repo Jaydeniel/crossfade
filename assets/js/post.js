@@ -34,7 +34,49 @@
     }
   });
 
-  // 2) 하위 줄 "의미:" 같은 이름표(콜론 앞 글자, 이전 글은 "카페를 준비한다면:")
+  // 2) 소식 아래 하위 줄 (2026-12-07): "Insight:"(옛 글 "의미:") → 늘 펼친 Insight 단락,
+  //    "상세:" → 접힌 '상세보기'(원문을 다시 읽고 쓴 긴 요약 + 원문 제목). 스크립트가 없으면 원래 목록 줄로 보인다
+  body.querySelectorAll('.sec-news li > ul').forEach(function (ul) {
+    var out = [], other = [];
+    [].slice.call(ul.children).forEach(function (li) {
+      var first = li.firstChild;
+      var m = first && first.nodeType === 3 && first.nodeValue.match(/^\s*(Insight|의미|상세)\s*[:：]\s*/i);
+      if (!m) { other.push(li); return; }
+      first.nodeValue = first.nodeValue.slice(m[0].length);
+      var p = document.createElement('p');
+      while (li.firstChild) p.appendChild(li.firstChild);
+      if (m[1] === '상세') {
+        var d = document.createElement('details'); d.className = 'detail';
+        var s = document.createElement('summary'); s.textContent = '상세보기';
+        // 끝의 "원문: 「제목」"은 따로 한 줄로
+        var last = p.lastChild;
+        if (last && last.nodeType === 3) {
+          var k = last.nodeValue.lastIndexOf('원문:');
+          if (k > -1) {
+            var src = document.createElement('p'); src.className = 'detail-src';
+            src.textContent = last.nodeValue.slice(k).trim();
+            last.nodeValue = last.nodeValue.slice(0, k);
+            var b1 = document.createElement('div'); b1.className = 'detail-body';
+            b1.appendChild(p); b1.appendChild(src);
+            d.appendChild(s); d.appendChild(b1); out.push(d); return;
+          }
+        }
+        var b2 = document.createElement('div'); b2.className = 'detail-body'; b2.appendChild(p);
+        d.appendChild(s); d.appendChild(b2); out.push(d);
+      } else {
+        var w = document.createElement('div'); w.className = 'insight';
+        var l = document.createElement('p'); l.className = 'insight-label'; l.textContent = 'Insight';
+        w.appendChild(l); w.appendChild(p); out.push(w);
+      }
+    });
+    if (!out.length) return;
+    var parent = ul.parentNode;
+    out.forEach(function (el) { parent.insertBefore(el, ul); });
+    if (other.length) return;
+    parent.removeChild(ul);
+  });
+
+  // 3) 그 밖의 하위 줄 이름표(콜론 앞 글자, 이전 글은 "카페를 준비한다면:")
   body.querySelectorAll('.sec-news li > ul > li').forEach(function (li) {
     var first = li.firstChild;
     if (!first || first.nodeType !== 3) return;
@@ -47,7 +89,7 @@
     li.insertBefore(label, first);
   });
 
-  // 3) 일정 날짜 칸: "2026-11-11~14 …" → <span class="sch-date">11.11–14<small>2026</small></span>
+  // 4) 일정 날짜 칸: "2026-11-11~14 …" → <span class="sch-date">11.11–14<small>2026</small></span>
   body.querySelectorAll('.sec-schedule > ul > li').forEach(function (li) {
     var first = li.firstChild;
     if (!first || first.nodeType !== 3) return;

@@ -1,0 +1,22 @@
+{%- comment -%}
+  커피 지표 (2026-12-07). 예전 /coffee/market/ 페이지의 섹션(개요 · 가격·선물 · 교역 · 국가 순위 · 인증 재고 · 국내 산업)을
+  한 장씩 좌우로 넘긴다. 탭은 섹션 제목에서 assets/js/dash.js가 만든다. 데이터: _data/metrics.json
+{%- endcomment -%}
+{%- assign m = site.data.metrics.market -%}
+{%- if m or site.data.metrics.groups %}
+<section class="topic-dash" data-dash="sections" aria-labelledby="dash-h">
+  <div class="dash-bar">
+    <h2 id="dash-h">Indicators</h2>
+    {%- if site.data.metrics.updated %}<p class="dash-asof">갱신 <time datetime="{{ site.data.metrics.updated }}">{{ site.data.metrics.updated | replace: '-', '.' }}</time></p>{% endif %}
+    <div class="dash-nav">
+      <button type="button" class="dash-prev" aria-label="이전 섹션"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button type="button" class="dash-next" aria-label="다음 섹션"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+  </div>
+  <div class="dash-tabs" role="tablist" aria-label="커피 지표 섹션"></div>
+  <div class="dash-track is-sections" tabindex="0" aria-label="커피 지표 섹션, 좌우로 넘깁니다">
+    {% include market.html %}
+  </div>
+  {%- if m %}<p class="dash-foot">세계 시장 수치 출처: <a href="{{ m.source_url }}" target="_blank" rel="noopener">국제커피기구(ICO) 데이터 포털</a>, 수집 {{ m.collected | replace: '-', '.' }}. 이 페이지는 ICO의 공식 페이지가 아니며 ICO와 관계가 없습니다. 투자·거래 판단의 근거로 쓰지 마세요.</p>{% endif %}
+</section>
+{%- endif %}

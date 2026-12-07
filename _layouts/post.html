@@ -19,7 +19,8 @@ layout: default
   {%- assign tops = site.topics | map: 'id' -%}
   {%- assign badge_topics = '' | split: '' -%}{%- for id in page.topics -%}{%- if tops contains id -%}{%- assign badge_topics = badge_topics | push: id -%}{%- endif -%}{%- endfor -%}
   <div class="article-top">
-    <p class="back-link"><a href="{{ '/briefing/' | relative_url }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span>브리핑 목록</span></a></p>
+    {%- assign back_t = badge_topics | first -%}{%- assign back_n = site.data.nav | where: 'id', back_t | first -%}
+    <p class="back-link"><a href="{% if back_n %}{{ back_n.url | relative_url }}{% else %}{{ '/briefing/' | relative_url }}{% endif %}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span>{% if back_n %}{{ back_n.name }}{% else %}브리핑 목록{% endif %}</span></a></p>
     <p class="article-meta">
       {%- for id in badge_topics %}{% assign tt = site.topics | where: 'id', id | first %}<span class="badge">{{ tt.name }}</span>{% endfor %}
       <span>{{ k.name }} 브리핑</span><span class="sep">·</span>
@@ -38,7 +39,6 @@ layout: default
       </div>
     </div>
   </div>
-  <div class="article-hero">{% include cover.html post=page size="hero" %}</div>
 
   {%- comment -%} 섹션 바로가기: 본문 h2의 id와 글자를 그대로 쓴다 {%- endcomment -%}
   {%- if chunks.size > 2 %}
@@ -69,7 +69,7 @@ layout: default
       {%- elsif sid == 'dj' or sid contains 'dj-' -%}{%- assign stopic = 'dj' -%}
       {%- elsif sid contains '오늘의' or sid contains '지표' or sid contains '업데이트' or sid contains '이벤트' -%}{%- assign stopic = 'all' -%}
       {%- endif -%}
-      {%- if sid contains '오늘의-한-줄' -%}
+      {%- if sid contains '오늘의-한-줄' or sid contains '이번-주-한-줄' -%}
         {%- assign kind = 'summary' -%}
       {%- elsif sid contains '커피-컬럼' -%}
         {%- assign kind = 'basics' -%}
@@ -113,19 +113,22 @@ layout: default
   {%- comment -%} 관련 글: 같은 상위 주제의 최근 글 3편 {%- endcomment -%}
   {%- assign rel_topic = badge_topics.first | default: 'coffee' -%}
   {%- assign related = site.posts | where_exp: "p", "p.topics contains rel_topic" -%}
+  {%- if related.size > 1 %}
   <section class="related" aria-labelledby="related-title">
     <div class="related-head">
       <h2 id="related-title">관련 글</h2>
-      <a href="{{ '/briefing/' | relative_url }}">전체 보기 →</a>
+      {%- assign rel_n = site.data.nav | where: 'id', rel_topic | first %}
+      <a href="{% if rel_n %}{{ rel_n.url | relative_url }}{% else %}{{ '/briefing/' | relative_url }}{% endif %}">전체 보기 →</a>
     </div>
-    <div class="card-grid">
+    <ul class="post-list">
       {%- assign n = 0 -%}
       {%- for post in related -%}
         {%- if post.url == page.url or n >= 3 %}{% continue %}{% endif -%}
-        {% include post-card.html post=post %}
+        {% include post-item.html post=post %}
         {%- assign n = n | plus: 1 -%}
       {%- endfor -%}
-    </div>
+    </ul>
   </section>
+  {%- endif %}
 </article>
 <script src="{{ '/assets/js/post.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

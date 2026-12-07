@@ -2,8 +2,8 @@
 layout: default
 ---
 <section class="hero-head">
-  <h1 class="display">경제 · 기술 · 커피 · DJ,<br>매일 아침 한 세트로</h1>
+  <h1 class="display">Economy · Technology · Coffee · DJ,<br>매일 아침 한 세트로</h1>
 </section>
 {% include topic-filter.html target="home-grid" %}
 {% include post-grid.html id="home-grid" %}
-<script src="{{ '/assets/js/filter.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/filter.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

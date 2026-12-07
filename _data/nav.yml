@@ -1,0 +1,7 @@
+# 메뉴 (2026-12-07 개정): 주제 4개만, 하위 메뉴 없음. 주제 페이지 = 지표 대시보드(있는 주제만) + 그 주제 글 목록.
+# 업데이트·이벤트는 그날 주제 글 안 섹션("주요 업데이트" · "다가오는 일정")으로 들어간다. 페이지는 <주제>/index.md, 레이아웃 topic.
+# dash: 주제 페이지 맨 위 대시보드 (economy: 경제 글의 "지표 한눈에" 표 → 카드, coffee: metrics.json 섹션 슬라이드)
+- { id: economy, name: Economy, url: /economy/, dash: economy }
+- { id: tech, name: Technology, url: /tech/ }
+- { id: coffee, name: Coffee, url: /coffee/, dash: coffee }
+- { id: dj, name: DJ, url: /dj/ }

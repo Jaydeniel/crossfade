@@ -1,0 +1,10 @@
+{%- comment -%} 하위 주제가 있는 주제(기술)만: 전체 · AI · 클라우드 · 방산 {%- endcomment -%}
+{%- assign tt = site.topics | where: 'id', include.topic | first -%}
+{%- if tt.children -%}
+<div class="topic-filter" role="group" aria-label="{{ tt.name }} 하위 주제" data-filter-target="{{ include.target }}">
+  <button type="button" data-topic="all" aria-pressed="true">전체</button>
+  {%- for c in tt.children %}
+  <button type="button" data-topic="{{ c.id }}" aria-pressed="false">{{ c.name }}</button>
+  {%- endfor %}
+</div>
+{%- endif -%}

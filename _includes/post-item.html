@@ -1,0 +1,23 @@
+{%- comment -%}
+  글 목록 한 줄 (2026-12-07 리스트형 개편, 사진 없음).
+  메타(주제 · 종류 · 날짜 · 읽는 시간) → 제목 → 요약 한 줄("오늘의 한 줄"/"이번 주 한 줄" 첫 줄, 없으면 발췌).
+{%- endcomment -%}
+{%- assign post = include.post -%}
+{%- assign k = site.kinds | where: 'id', post.kind | first -%}
+{%- assign tops = site.topics | map: 'id' -%}
+{%- assign shown_topics = '' | split: '' -%}{%- for id in post.topics -%}{%- if tops contains id -%}{%- assign shown_topics = shown_topics | push: id -%}{%- endif -%}{%- endfor -%}
+{%- assign chars = post.content | strip_html | strip_newlines | size -%}
+{%- assign mins = chars | divided_by: 500 | plus: 1 -%}
+{%- assign sum_parts = post.content | split: '한 줄</h2>' -%}
+{%- if sum_parts.size > 1 -%}
+  {%- assign summary = sum_parts[1] | split: '</li>' | first | split: '</p>' | first | strip_html | strip -%}
+{%- else -%}
+  {%- assign summary = post.excerpt | strip_html | strip -%}
+{%- endif -%}
+<li class="post-item" data-topics="{{ post.topics | join: ' ' }}" data-kind="{{ post.kind }}" data-search="{{ post.tags | join: ' ' | escape }}">
+  <a class="post-item-link" href="{{ post.url | relative_url }}">
+    <p class="post-item-meta">{% include topic-labels.html topics=shown_topics %}<span class="dot">·</span>{{ k.name }}<span class="dot">·</span><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time><span class="dot">·</span>{{ mins }}분</p>
+    <h3 class="post-item-title">{{ post.title }}</h3>
+    {%- if summary != '' %}<p class="post-item-summary">{{ summary | truncate: 120 }}</p>{% endif %}
+  </a>
+</li>

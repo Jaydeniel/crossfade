@@ -1,12 +1,14 @@
-{%- assign nav = "브리핑|/briefing/,업데이트|/updates/,지표|/market/,이벤트|/events/,소개|/about/" | split: "," -%}
+{%- comment -%} 메뉴: _data/nav.yml (주제 4개, 하위 메뉴 없음). 글 페이지는 첫 상위 주제를 현재 메뉴로 본다 {%- endcomment -%}
+{%- assign cur_topic = page.topic -%}
+{%- if page.layout == 'post' -%}{%- assign tops = site.topics | map: 'id' -%}{%- for id in page.topics -%}{%- if tops contains id -%}{%- assign cur_topic = id -%}{%- break -%}{%- endif -%}{%- endfor -%}{%- endif -%}
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
     <nav class="site-nav" id="site-nav" aria-label="사이트">
-      {%- for item in nav %}
-      {%- assign parts = item | split: "|" %}
-      <a href="{{ parts[1] | relative_url }}"{% if page.url == parts[1] or parts[1] == '/briefing/' and page.layout == 'post' %} aria-current="page"{% endif %}>{{ parts[0] }}</a>
+      {%- for g in site.data.nav %}
+      <a class="nav-top" href="{{ g.url | relative_url }}"{% if cur_topic == g.id %} aria-current="page"{% endif %}>{{ g.name }}</a>
       {%- endfor %}
+      <a class="nav-top" href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>소개</a>
     </nav>
     <div class="header-actions">
       <a class="btn-subscribe" href="{{ '/feed.xml' | relative_url }}">구독</a>
@@ -34,11 +36,11 @@
       <input type="search" id="drawer-q" placeholder="글 제목, 키워드, 주제 검색" autocomplete="off">
     </div>
     <nav class="drawer-nav" aria-label="모바일 메뉴">
-      {%- for item in nav %}
-      {%- assign parts = item | split: "|" %}
-      {%- assign cur = false -%}{%- if page.url == parts[1] or parts[1] == '/briefing/' and page.layout == 'post' -%}{%- assign cur = true -%}{%- endif %}
-      <a href="{{ parts[1] | relative_url }}"{% if cur %} aria-current="page"{% endif %}><span class="drawer-label">{% if cur %}<span class="drawer-dot" aria-hidden="true"></span>{% endif %}{{ parts[0] }}</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      {%- for g in site.data.nav %}
+      {%- assign cur = false -%}{%- if cur_topic == g.id -%}{%- assign cur = true -%}{%- endif %}
+      <a href="{{ g.url | relative_url }}"{% if cur %} aria-current="page"{% endif %}><span class="drawer-label">{% if cur %}<span class="drawer-dot" aria-hidden="true"></span>{% endif %}{{ g.name }}</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       {%- endfor %}
+      <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}><span class="drawer-label">소개</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </nav>
     <ul class="drawer-results" hidden></ul>
   </div>
